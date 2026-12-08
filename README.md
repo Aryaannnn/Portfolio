@@ -23,7 +23,7 @@ sitemap.xml, robots.txt     SEO
 assets/
   favicon.svg                                   "AS" favicon
   og-image.png                                  link preview image (1200×630)
-  Aryan_Shrivastava_Resume.pdf                  resume            ← add this
+  Aryan_Shrivastava_Resume.pdf                  resume
   Aryan_Shrivastava_IBM_Internship_Certificate.pdf
   certificates/ibm.jpg                          certificate image ← add this
   projects/<project>-1.jpg … -4.jpg             screenshots       ← add these
@@ -65,7 +65,6 @@ Search the project for `TODO` to find the places that need your real details: th
 
 **Still missing (the site links to these):**
 
-- `assets/Aryan_Shrivastava_Resume.pdf`: every Resume button opens this file, so add it first.
 - Project screenshots in `assets/projects/` (see the table above) and `locateos-app.jpg` / `locateos-web.jpg`.
 - The EDUVORA live demo (eduvora-counselling.vercel.app) currently shows Vercel's "Payment required / deployment disabled" page: re-enable it in Vercel or remove the Live link.
 
