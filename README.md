@@ -42,8 +42,7 @@ Put all screenshots in `assets/projects/`. Anything missing shows a placeholder.
 | Weather | `weather-1.jpg` | `weather-mobile.jpg` | `weather-1.jpg` … `weather-4.jpg` |
 | Resume Maker | `resume-maker-1.jpg` | `resume-maker-mobile.jpg` | `resume-maker-1.jpg` … `resume-maker-4.jpg` |
 | Meta Ads | `meta-ads-1.jpg` (done) | – | `meta-ads-1.jpg` … `meta-ads-5.jpg` (done) |
-| Python Automation | `python-automation-1.jpg` | – | – |
-| LocateOS (Products section) | `locateos-web.jpg` | `locateos-app.jpg` | – |
+| LocateOS (Products section) | `locateos-web.jpg` | – | – |
 
 Desktop screenshots: 1280×800 works well. Phone screenshots: 390×844 (an iPhone-size screenshot). Keep each under ~300 KB.
 
@@ -61,11 +60,11 @@ Open `js/certificates.js` and add an object to the list:
 
 ### Things marked TODO
 
-Search the project for `TODO` to find the places that need your real details: the Results numbers (`__`), the LocateOS "View app" / "View website" links (`LOCATEOS_APP_LINK`, `LOCATEOS_WEB_LINK`), the Python project card, GitHub repo links, live demo links for the Weather and Resume Maker apps, and the feature lists on those two pages.
+Search the project for `TODO` to find the places that need your real details: the Results numbers (`__`), the LocateOS "View website" link (`LOCATEOS_WEB_LINK`), GitHub repo links, live demo links for the Weather and Resume Maker apps, and the feature lists on those two pages.
 
 **Still missing (the site links to these):**
 
-- Project screenshots in `assets/projects/` (see the table above) and `locateos-app.jpg` / `locateos-web.jpg`.
+- Project screenshots in `assets/projects/` (see the table above) and `locateos-web.jpg`.
 - The EDUVORA live demo (eduvora-counselling.vercel.app) currently shows Vercel's "Payment required / deployment disabled" page: re-enable it in Vercel or remove the Live link.
 
 **Contact form:** it sends through `/api/contact`, which only exists on Vercel. On GitHub Pages the form falls back to opening the visitor's email app with the message filled in.

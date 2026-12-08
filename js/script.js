@@ -521,69 +521,6 @@ if (zoomEls.length && !reduce) {
   afterPaint(zoom);
 }
 
-/* ---------- experience timeline: horizontal on desktop (prev/next + drag) ---------- */
-const tlBox = $('#tl'), tlPrev = $('.tl-prev'), tlNext = $('.tl-next');
-if (tlBox && tlPrev && tlNext) {
-  const wide = matchMedia('(min-width: 901px)');
-  const card = () => $('.ti', tlBox);
-  const step = () => (card() ? card().getBoundingClientRect().width + 24 : tlBox.clientWidth);
-  let traf = 0;
-  const update = () => {
-    traf = 0;
-    if (!wide.matches) return; // the buttons only show on the horizontal (desktop) timeline
-    const max = tlBox.scrollWidth - tlBox.clientWidth - 2;
-    tlPrev.disabled = tlBox.scrollLeft <= 2;
-    tlNext.disabled = tlBox.scrollLeft >= max;
-  };
-  tlPrev.addEventListener('click', () => tlBox.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' }));
-  tlNext.addEventListener('click', () => tlBox.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' }));
-  const queueUpdate = () => { if (!traf) traf = requestAnimationFrame(update); };
-  tlBox.addEventListener('scroll', queueUpdate, { passive: true });
-  addEventListener('resize', queueUpdate);
-  afterPaint(update);
-
-  // drag to scroll with the mouse (touch already scrolls natively)
-  let down = null, moved = false;
-  tlBox.addEventListener('pointerdown', e => {
-    if (e.pointerType !== 'mouse' || e.button !== 0 || !wide.matches) return;
-    down = { x: e.clientX, left: tlBox.scrollLeft }; moved = false;
-  });
-  addEventListener('pointermove', e => {
-    if (!down) return;
-    const dx = e.clientX - down.x;
-    if (!moved && Math.abs(dx) > 5) { moved = true; tlBox.classList.add('dragging'); }
-    if (moved) { tlBox.scrollLeft = down.left - dx; e.preventDefault(); }
-  });
-  const release = () => {
-    if (!down) return;
-    const start = down.left;
-    down = null;
-    if (moved) {
-      // snap to a card edge after the drag, moving in the direction of the drag
-      const s = step(), max = tlBox.scrollWidth - tlBox.clientWidth, now = tlBox.scrollLeft;
-      const points = [...new Set($$('.ti', tlBox).map((c, i) => Math.min(i * s, max)).concat(max))];
-      let target = points.reduce((a, b) => (Math.abs(b - now) < Math.abs(a - now) ? b : a), 0);
-      if (Math.abs(now - start) > 40) {
-        const ahead = now > start ? points.filter(p => p > start + 1) : points.filter(p => p < start - 1).reverse();
-        if (ahead.length) target = ahead[0];
-      }
-      tlBox.classList.remove('dragging');
-      tlBox.scrollTo({ left: target, behavior: reduce ? 'auto' : 'smooth' });
-    }
-    setTimeout(() => { moved = false; }, 0); // only swallow the click that ends this drag
-  };
-  addEventListener('pointerup', release);
-  addEventListener('pointercancel', release);
-  tlBox.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
-  tlBox.addEventListener('dragstart', e => e.preventDefault());
-  // keyboard: arrow keys scroll the focused timeline
-  tlBox.addEventListener('keydown', e => {
-    if (!wide.matches) return;
-    if (e.key === 'ArrowRight') { e.preventDefault(); tlNext.click(); }
-    if (e.key === 'ArrowLeft') { e.preventDefault(); tlPrev.click(); }
-  });
-}
-
 /* ---------- accent colour picker (saved in localStorage) ---------- */
 {
   const THEMES = [

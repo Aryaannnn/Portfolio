@@ -258,7 +258,7 @@ pre#code{margin:0;padding:20px 20px 24px;font:14px/1.75 "JetBrains Mono",monospa
 .chip.hot{border-color:rgba(var(--acc-rgb),.5);color:var(--acc);background:rgba(var(--acc-rgb),.08)}
 
 /* ===== Experience ===== */
-.tl{position:relative;padding-left:36px;max-width:840px}
+.tl{position:relative;padding-left:36px;max-width:980px}
 .tl::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:var(--line)}
 .tl .fill{position:absolute;left:9px;top:6px;width:2px;height:0;background:linear-gradient(var(--acc),var(--sky));transition:height 1.6s var(--ease);box-shadow:0 0 12px rgba(var(--acc-rgb),.6)}
 .ti{padding:24px 26px;margin-bottom:20px}
@@ -685,35 +685,10 @@ footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);color:var(--m
 .cs-hero .results li{font-size:14px;padding:8px 14px}
 .cs-hero .results li b{font-size:16px}
 
-/* ===== Wide 5th project card ===== */
-.pc-wide{grid-column:1 / -1}
-.pc-body{display:flex;flex-direction:column;flex:1}
-@media(min-width:901px){
-  .pc-wide .pin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center}
-  .pc-wide .mock{margin:0}
-}
-
 /* ===== Case-study hero with devices ===== */
 .cs-hg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
 .cs-devices .mock{width:min(100%,520px);margin-inline:auto}
 @media(max-width:1000px){.cs-hg{grid-template-columns:minmax(0,1fr)}.cs-devices{order:2;margin-top:8px}}
-
-/* ===== Experience: horizontal timeline on desktop ===== */
-.tl-nav{display:none;gap:10px}
-@media(min-width:901px){
-  .tl-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:18px}
-  .tl-head .lead{margin-bottom:0}
-  .tl-nav{display:flex;flex:none}
-  .tl{display:flex;gap:24px;max-width:none;margin:0 -4px;padding:44px 4px 28px;overflow-x:auto;overscroll-behavior-x:contain;
-    scroll-snap-type:x mandatory;scroll-padding-inline:4px;scrollbar-width:thin;scrollbar-color:var(--line) transparent;cursor:grab;
-    background:linear-gradient(90deg,var(--acc),var(--sky)) 0 18px / 100% 2px no-repeat local}
-  .tl.dragging{cursor:grabbing;scroll-snap-type:none;user-select:none}
-  .tl.dragging a{pointer-events:none}
-  .tl::before,.tl .fill{display:none}
-  .tl .ti{flex:0 0 min(440px,calc(50% - 12px));margin:0;scroll-snap-align:start}
-  .tl .ti:hover{transform:translateY(-4px)}
-  .tl .ti::before{left:26px;top:-33px}
-}
 
 /* ===== Accent colour picker ===== */
 .theme{position:fixed;left:max(18px,env(safe-area-inset-left));bottom:22px;z-index:70}
@@ -765,13 +740,13 @@ footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);color:var(--m
   .js .flow:not(.play) .fs{translate:-10px 0}
   .js .flow:not(.play) .fs::after{transform:scaleY(0)}
 }
-@media(min-width:901px){.tl .ti-main{flex-basis:min(820px,calc(100% - 8px))}}
 
 /* ===== v5: Products I Work On ===== */
 .prod-head{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin:-12px 0 36px}
 .prod-head .lead{margin:0}
 .co-badge{display:inline-flex;align-items:center;gap:9px;padding:8px 15px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03);font-weight:600;font-size:14px;color:var(--ink)}
-.prod-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px}
+.prod-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:26px}
+@media(min-width:901px){.prod-grid .prod{flex-direction:row}.prod-grid .prod-stage{flex:1.15;height:auto;min-height:420px;border-bottom:0;border-right:1px solid var(--line)}.prod-grid .prod-body{flex:1;justify-content:center;padding:36px 40px}.prod-grid .prod-body .btn{margin-top:4px}}
 .prod{display:flex;flex-direction:column;overflow:hidden}
 .prod-stage{position:relative;display:grid;place-items:center;height:430px;padding:30px 26px;border-bottom:1px solid var(--line);
   background:radial-gradient(circle at 50% 45%,rgba(var(--acc-rgb),.16),transparent 62%),linear-gradient(180deg,rgba(124,196,255,.05),transparent)}
@@ -789,7 +764,6 @@ footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);color:var(--m
 .prod-feats svg{flex:none;margin-top:4px;color:var(--acc)}
 .prod .chips{margin-bottom:24px}.prod .chip{font-size:13px;padding:6px 12px}
 .prod-body .btn{align-self:flex-start;margin-top:auto}
-@media(max-width:900px){.prod-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.prod-stage{height:360px;padding:24px 18px}.prod-stage .mock.phone-only{width:148px}.prod-body{padding:22px 20px 24px}.prod h3{font-size:22px}}
 
 @media (prefers-reduced-motion:reduce){
