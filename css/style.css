@@ -104,7 +104,7 @@ ul,ol{margin:0;padding:0}
 nav{position:sticky;top:0;z-index:50;background:rgba(12,13,17,.6);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
 nav.s{border-color:var(--line);background:rgba(12,13,17,.78)}
 .nv{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:20px;min-height:var(--nav-h);padding:0 max(5vw,16px)}
-.logo{font:800 20px Sora,sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo{font:800 20px Sora,sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px;flex:none;white-space:nowrap}
 .logo b{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--acc);color:#1a0b06;font-size:16px;box-shadow:0 8px 24px -10px rgba(var(--acc-rgb),.8)}
 .links{display:flex;gap:2px;margin-left:auto}
 .links a{text-decoration:none;color:var(--mute);font-weight:500;font-size:15px;padding:10px 11px;position:relative;transition:color .2s}
@@ -210,7 +210,7 @@ pre#code{margin:0;padding:20px 20px 24px;font:14px/1.75 "JetBrains Mono",monospa
 @media(min-width:901px){pre#code{min-height:400px}}
 @media(max-width:900px){.hg{grid-template-columns:minmax(0,1fr)}.pic{min-height:0;margin-top:12px}.scroll-hint{display:none}pre#code{font-size:12.5px;min-height:320px}
   .ed-wrap{display:flex;flex-direction:column;align-items:center}
-  .as-badge{position:relative;right:auto;bottom:auto;order:-1;width:136px;border-radius:38px;margin:0 auto 30px}.as-in{border-radius:35px}.as-in b{font-size:52px}}
+  .as-badge{position:relative;right:auto;bottom:auto;order:-1;width:136px;border-radius:38px;margin:0 auto 30px}.as-in{border-radius:35px}.as-in b{font-size:52px}.as-in small{font-size:8.5px;letter-spacing:.1em}}
 @media(max-width:600px){.fb{display:none}.cta .btn{flex:1 1 auto}.as-badge{width:116px;border-radius:32px}.as-in{border-radius:29px}.as-in b{font-size:44px}.as-in small{font-size:7.5px;letter-spacing:.08em}}
 
 /* ===== Tech marquee ===== */
