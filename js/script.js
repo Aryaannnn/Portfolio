@@ -539,6 +539,7 @@ if (zoomEls.length && !reduce) {
       if (r.bottom < -200 || r.top > vh + 200) return;
       const p = Math.min(1, Math.max(0, (vh - r.top) / (vh * .55)));
       el.style.setProperty('--sz', (.9 + .1 * p).toFixed(4));
+      el.style.setProperty('--open', Math.min(1, p * 1.25).toFixed(4)); // laptop lid opening (CSS)
     });
   };
   const queue = () => { if (!zraf) zraf = requestAnimationFrame(zoom); };
@@ -598,6 +599,20 @@ if (zoomEls.length && !reduce) {
   document.addEventListener('click', e => { if (!pop.hidden && !wrap.contains(e.target)) close(false); });
 }
 
+
+/* ---------- 3D liquid glass hero: loaded only after the page has finished loading ---------- */
+if ($('#gl')) {
+  const load3d = () => { const s = document.createElement('script'); s.src = 'js/liquid3d.js?v=4'; s.async = true; document.body.appendChild(s); };
+  // start on the visitor's first move, scroll, tap or key (or after 6 s), so building the 3D scene never competes with loading the page
+  const later = () => {
+    let done = false, timer = 0;
+    const evs = ['pointermove', 'pointerdown', 'wheel', 'scroll', 'touchstart', 'keydown'];
+    const go = () => { if (done) return; done = true; clearTimeout(timer); evs.forEach(e => removeEventListener(e, go, true)); setTimeout(load3d, 0); };
+    evs.forEach(e => addEventListener(e, go, { capture: true, passive: true }));
+    timer = setTimeout(go, 6000);
+  };
+  if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true });
+}
 
 /* ---------- pause looping CSS animations while their section is off-screen ---------- */
 if ('IntersectionObserver' in window) {
