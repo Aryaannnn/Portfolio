@@ -612,7 +612,7 @@ footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);color:var(--m
 .shot.doc .zoom img{object-position:top center}
 
 /* =========================================================
-   v4 additions: hire button, status line, beyond code, device mockups,
+   v4 additions: hire button, status line, device mockups,
    results rows, Python card, horizontal timeline, scroll zoom, theme picker
    ========================================================= */
 
@@ -631,17 +631,6 @@ footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);color:var(--m
 .hero .hi-row .hi{margin-bottom:0}
 .hi.open{color:var(--ink);border-color:rgba(61,220,132,.35);background:rgba(61,220,132,.07)}
 .dot.work{background:var(--sky);animation:none;box-shadow:0 0 10px rgba(124,196,255,.6)}
-
-/* ===== Beyond code ===== */
-.beyond{margin-top:64px}
-.beyond .sub-h{margin-top:0}
-.bc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.bc{display:flex;align-items:flex-start;gap:14px;padding:18px 20px}
-.bc-ic{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:rgba(var(--acc-rgb),.12);font-size:21px}
-.bc b{display:block;margin-bottom:2px;font:600 16px/1.3 Sora,sans-serif;color:var(--ink)}
-.bc p{margin:0;color:var(--mute);font-size:14px}
-@media(max-width:1000px){.bc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.bc-grid{grid-template-columns:minmax(0,1fr)}}
 
 /* ===== Device mockups (pure CSS) ===== */
 .mock{position:relative;scale:var(--sz,1);transform-origin:50% 75%;transition:transform .5s var(--ease)}
