@@ -243,7 +243,7 @@ if (roleEl && !reduce) {
 }
 
 /* ---------- code editor typing ---------- */
-const seg = [['class ','k'],['Aryan','c'],[':\n',''],['    role = ',''],['"Support Software Developer"\n','s'],['    company = ',''],['"Skytec"\n','s'],['    based_in = ',''],['"Mumbai (on-site)"\n','s'],['    hometown = ',''],['"Indore, MP"\n','s'],['    stack = [',''],['"Python"','s'],[', ',''],['"Next.js"','s'],[', ',''],['"React.js"','s'],[', ',''],['"Node.js"','s'],[']\n\n',''],['    ',''],['def ','k'],['build','f'],['(self, idea):\n',''],['        ',''],['# payments, APIs, real users\n','m'],['        ',''],['return ','k'],['ship','f'],['(idea)\n\n',''],['print','f'],['(Aryan().build(',''],['"your next product"','s'],['))','']];
+const seg = [['class ','k'],['Aryan','c'],[':\n',''],['    role = ',''],['"Support Software Developer"\n','s'],['    company = ',''],['"Skytec Global"\n','s'],['    based_in = ',''],['"Mumbai (on-site)"\n','s'],['    hometown = ',''],['"Indore, MP"\n','s'],['    stack = [',''],['"Python"','s'],[', ',''],['"Next.js"','s'],[', ',''],['"React.js"','s'],[', ',''],['"Node.js"','s'],[']\n\n',''],['    ',''],['def ','k'],['build','f'],['(self, idea):\n',''],['        ',''],['# payments, APIs, real users\n','m'],['        ',''],['return ','k'],['ship','f'],['(idea)\n\n',''],['print','f'],['(Aryan().build(',''],['"your next product"','s'],['))','']];
 const code = $('#code');
 const render = n => { let left = n, out = ''; for (const [t, c] of seg) { if (left <= 0) break; const p = t.slice(0, left); left -= p.length; out += c ? `<span class="${c}">${esc(p)}</span>` : esc(p); } return out; };
 const total = seg.reduce((a, [t]) => a + t.length, 0);
@@ -363,6 +363,13 @@ if (tl) {
   const tlo = new IntersectionObserver(es => { if (es[0].isIntersecting) { tl.querySelector('.fill').style.height = 'calc(100% - 12px)'; tlo.disconnect(); } }, { threshold: .25 });
   tlo.observe(tl);
 }
+
+/* ---------- 811 ticket flow: plays step by step when scrolled into view ---------- */
+$$('.flow').forEach(f => {
+  if (reduce) { f.classList.add('play'); return; }
+  const fo = new IntersectionObserver(es => { if (es[0].isIntersecting) { f.classList.add('play'); fo.disconnect(); } }, { threshold: .5 });
+  fo.observe(f);
+});
 
 /* ---------- nav, progress bar, back-to-top ring ---------- */
 const bar = $('#bar'), nav = $('#nav'), toTop = $('.to-top'), ring = $('.tt-ring');

@@ -1,6 +1,6 @@
 # Aryan Shrivastava – Portfolio
 
-My personal portfolio website: a dark-themed, animated site with about, skills, experience, projects, a Meta Ads case study, education, certificates and a working contact form.
+My personal portfolio website: a dark-themed, animated site with about, skills, experience, the products I work on (LocateOS), projects, a Meta Ads case study, education, certificates and a working contact form.
 
 Plain HTML, CSS and JavaScript, plus one Vercel serverless function for the contact form. No build step and no npm dependencies.
 
@@ -43,6 +43,7 @@ Put all screenshots in `assets/projects/`. Anything missing shows a placeholder.
 | Resume Maker | `resume-maker-1.jpg` | `resume-maker-mobile.jpg` | `resume-maker-1.jpg` … `resume-maker-4.jpg` |
 | Meta Ads | `meta-ads-1.jpg` (done) | – | `meta-ads-1.jpg` … `meta-ads-5.jpg` (done) |
 | Python Automation | `python-automation-1.jpg` | – | – |
+| LocateOS (Products section) | `locateos-web.jpg` | `locateos-app.jpg` | – |
 
 Desktop screenshots: 1280×800 works well. Phone screenshots: 390×844 (an iPhone-size screenshot). Keep each under ~300 KB.
 
@@ -60,7 +61,7 @@ Open `js/certificates.js` and add an object to the list:
 
 ### Things marked TODO
 
-Search the project for `TODO` to find the places that need your real details: the Results numbers (`__`), the Beyond code interests, the Python project card, GitHub repo links, live demo links for the Weather and Resume Maker apps, and the feature lists on those two pages.
+Search the project for `TODO` to find the places that need your real details: the Results numbers (`__`), the LocateOS "View app" / "View website" links (`LOCATEOS_APP_LINK`, `LOCATEOS_WEB_LINK`), the Python project card, GitHub repo links, live demo links for the Weather and Resume Maker apps, and the feature lists on those two pages.
 
 ## Your domain
 

@@ -1,10 +1,10 @@
 <div align="center">
 
 <a href="https://aryanshrivastavaportfolio.netlify.app">
-  <img src="https://readme-typing-svg.demolab.com?font=Sora&weight=700&size=30&duration=2800&pause=900&color=FF6B4A&center=true&vCenter=true&width=620&height=60&lines=Hi%2C+I'm+Aryan+Shrivastava+%F0%9F%91%8B;Software+Developer+%40+Skytec%2C+Mumbai;Python+%C2%B7+React+%C2%B7+Next.js+%C2%B7+Node.js;I+build+websites+people+actually+use" alt="Hi, I'm Aryan Shrivastava – Software Developer" />
+  <img src="https://readme-typing-svg.demolab.com?font=Sora&weight=700&size=30&duration=2800&pause=900&color=FF6B4A&center=true&vCenter=true&width=620&height=60&lines=Hi%2C+I'm+Aryan+Shrivastava+%F0%9F%91%8B;Software+Developer+%40+Skytec+Global%2C+Mumbai;Python+%C2%B7+React+%C2%B7+Next.js+%C2%B7+Node.js;I+build+websites+people+actually+use" alt="Hi, I'm Aryan Shrivastava – Software Developer" />
 </a>
 
-**Software Developer at Skytec, Mumbai (on-site)** · originally from Indore, Madhya Pradesh
+**Software Developer at Skytec Global, Mumbai (on-site)** · originally from Indore, Madhya Pradesh
 
 I build full-stack websites end to end: the code, the payments, and getting real people to use them.
 
@@ -18,7 +18,7 @@ I build full-stack websites end to end: the code, the payments, and getting real
 
 ### 💼 Experience
 
-- **Support Software Developer** · Skytec, Mumbai (on-site) · *Oct 2026 – present* · building and supporting software with Python
+- **Support Software Developer** · Skytec Global, Mumbai (on-site) · *Oct 2026 – present* · building and supporting software with Python
 - **Industry Project Intern** · IBM internship programme via Allsoft Solutions (IBM Business Partner) · *Jan – May 2026, 14 weeks* · built a Full Screen Weather Dashboard with the MERN stack and IBM Watson Assistant
 
 ### 🛠️ Tech stack
