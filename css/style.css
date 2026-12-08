@@ -847,3 +847,65 @@ main > section.band,body > section.band{content-visibility:auto;contain-intrinsi
   .hire{animation:none}
   .orb{animation:none}
 }
+
+/* ===== v9: liquid glass (iOS-style) =====
+   Clear, bright glass: strong blur + extra colour saturation, a light rim along the top edge,
+   a soft inner glow and a moving sheen. On Chromium desktops the nav and floating controls also bend
+   what is behind them (SVG refraction filter added by js/script.js; class "lg-refract" on <html>). */
+:root{
+  --lg-tint:rgba(22,25,33,.42);
+  --lg-rim:rgba(255,255,255,.16);
+  --lg-shine:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.035) 38%,rgba(255,255,255,0) 60%,rgba(255,255,255,.04));
+  --lg-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -1px 0 rgba(255,255,255,.07),inset 1px 0 0 rgba(255,255,255,.07),inset -1px 0 0 rgba(255,255,255,.07),inset 0 0 22px rgba(255,255,255,.035),0 14px 36px -16px rgba(0,0,0,.75);
+  --lg-blur:blur(18px) saturate(190%) brightness(1.06);
+}
+/* floating nav capsule (same 70px total height, so anchors still land in the same place) */
+nav{padding:8px 16px 0;background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;border:0}
+nav.s{background:transparent}
+.nv{min-height:62px;border-radius:999px;padding:0 10px 0 22px;border:1px solid var(--lg-rim);background:var(--lg-shine),var(--lg-tint);
+  backdrop-filter:var(--lg-blur);-webkit-backdrop-filter:var(--lg-blur);box-shadow:var(--lg-shadow);transition:background .3s,box-shadow .3s}
+nav.s .nv{--lg-tint:rgba(16,18,24,.6)}
+@media(max-width:1099px){.nv{padding:0 8px 0 18px}}
+@media(max-width:560px){nav{padding:8px 10px 0}.nv{padding:0 7px 0 14px}}
+.nv .nav-cta{background:rgba(255,255,255,.04)}
+
+/* shared liquid surface */
+.btn:not(.p),.g-btn,.burger,.theme-btn,.to-top,.hi,.fb,.theme-pop,.menu{
+  border-color:var(--lg-rim);background:var(--lg-shine),var(--lg-tint);
+  backdrop-filter:var(--lg-blur);-webkit-backdrop-filter:var(--lg-blur);box-shadow:var(--lg-shadow)}
+.to-top{background:var(--lg-shine),var(--lg-tint)}
+.menu{background:var(--lg-shine),rgba(18,20,27,.72);border-left:1px solid var(--lg-rim)}
+.btn:not(.p):hover,.g-btn:hover,.burger:hover,.theme-btn:hover{--lg-tint:rgba(40,44,56,.5);border-color:rgba(255,255,255,.26)}
+/* the coral buttons keep their colour, with a glossy top highlight */
+.btn.p,.logo b{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -2px 6px rgba(0,0,0,.12),0 10px 26px -12px rgba(var(--acc-rgb),.85)}
+.btn.p{background:linear-gradient(180deg,rgba(255,255,255,.22),rgba(255,255,255,0) 55%),linear-gradient(135deg,var(--acc-l),var(--acc) 55%,var(--acc-d))}
+
+/* cards: glass with a light top rim and sheen (no refraction: keeps scrolling smooth) */
+.glass{border-color:rgba(255,255,255,.1);
+  background:radial-gradient(420px circle at var(--x,-999px) var(--y,-999px),rgba(124,196,255,.10),transparent 45%),
+    linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.012) 32%,rgba(255,255,255,0) 70%),var(--glass);
+  backdrop-filter:blur(14px) saturate(170%);-webkit-backdrop-filter:blur(14px) saturate(170%);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 0 0 1px rgba(255,255,255,.015),0 20px 50px -34px rgba(0,0,0,.9)}
+.glass:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 24px 60px -30px rgba(var(--acc-rgb),.45),0 0 40px -18px rgba(124,196,255,.35)}
+
+/* moving sheen across small glass controls on hover */
+.btn:not(.p),.g-btn{overflow:hidden}
+.btn:not(.p)::before,.g-btn::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.16) 48%,transparent 62%);transform:translateX(-120%);transition:transform .7s var(--ease)}
+.btn:not(.p):hover::before,.g-btn:hover::before{transform:translateX(120%)}
+.g-btn{position:relative}
+
+/* Chromium desktops: real refraction for the nav and floating controls */
+.lg-refract .nv,.lg-refract .btn:not(.p),.lg-refract .theme-btn,.lg-refract .to-top,.lg-refract .fb,.lg-refract .hi{
+  backdrop-filter:url(#lg-refract) var(--lg-blur);-webkit-backdrop-filter:url(#lg-refract) var(--lg-blur)}
+
+/* phones and tablets: keep the look, drop the heavy blur except on the nav (one small surface) */
+@media(max-width:900px){
+  .btn:not(.p),.g-btn,.burger,.theme-btn,.to-top,.hi,.fb,.glass{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .btn:not(.p),.g-btn,.burger,.theme-btn,.to-top,.hi,.fb{--lg-tint:rgba(24,27,35,.9)}
+  .nv{backdrop-filter:blur(14px) saturate(180%);-webkit-backdrop-filter:blur(14px) saturate(180%);--lg-tint:rgba(18,20,27,.62)}
+}
+/* people who ask for less transparency get solid surfaces */
+@media(prefers-reduced-transparency:reduce){
+  .nv,.btn:not(.p),.g-btn,.burger,.theme-btn,.to-top,.hi,.fb,.theme-pop,.menu,.glass{backdrop-filter:none;-webkit-backdrop-filter:none;--lg-tint:#171a21}
+}

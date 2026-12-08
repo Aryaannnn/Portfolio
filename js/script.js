@@ -578,4 +578,22 @@ if ('IntersectionObserver' in window) {
   const ao = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('anim-off', !e.isIntersecting)));
   $$('.hero, .marquee, .nf').forEach(el => ao.observe(el));
 }
+
+/* ---------- liquid glass: refraction filter (Chromium desktops only; other browsers keep the plain glass) ---------- */
+// Chrome/Edge can bend the backdrop through an SVG filter; Safari and Firefox would drop the whole blur, so they don't get the class
+if (finePointer && !reduce && window.chrome && CSS.supports('backdrop-filter', 'blur(1px)')) {
+  afterPaint(() => {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('width', '0'); svg.setAttribute('height', '0');
+    svg.style.cssText = 'position:absolute;width:0;height:0;overflow:hidden';
+    svg.innerHTML = '<filter id="lg-refract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">'
+      + '<feTurbulence type="fractalNoise" baseFrequency="0.006 0.011" numOctaves="2" seed="11" result="noise"/>'
+      + '<feGaussianBlur in="noise" stdDeviation="2.5" result="soft"/>'
+      + '<feDisplacementMap in="SourceGraphic" in2="soft" scale="26" xChannelSelector="R" yChannelSelector="G"/></filter>';
+    document.body.appendChild(svg);
+    document.documentElement.classList.add('lg-refract');
+  });
+}
 })();
