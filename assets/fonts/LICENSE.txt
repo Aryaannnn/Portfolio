@@ -1,0 +1,5 @@
+Fonts in this folder (downloaded from Google Fonts):
+- Sora        – Copyright The Sora Project Authors
+- Inter       – Copyright The Inter Project Authors
+- JetBrains Mono – Copyright The JetBrains Mono Project Authors
+All are licensed under the SIL Open Font License, Version 1.1: https://openfontlicense.org

@@ -9,6 +9,8 @@ readAccent();
 addEventListener('accentchange', readAccent);
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+// run after the browser has painted, so start-up code never forces an early full-page layout
+const afterPaint = fn => requestAnimationFrame(() => setTimeout(fn, 0));
 
 /* ---------- preloader (always gone in under 1 second) ---------- */
 const loader = $('#loader');
@@ -148,7 +150,7 @@ $$('.gallery').forEach(g => {
   next.addEventListener('click', () => track.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' }));
   track.addEventListener('scroll', update, { passive: true });
   addEventListener('resize', update);
-  update();
+  afterPaint(update);
 });
 
 /* ---------- demo video: only shown when the file exists ---------- */
@@ -326,14 +328,15 @@ if (hero && cv && cv.getContext) {
   // touch devices (phones, tablets) get a still network: saves battery and keeps the page fast
   const animate = !reduce && finePointer;
   const run = () => { cancelAnimationFrame(raf); raf = 0; if (animate && visible && !document.hidden) raf = requestAnimationFrame(loop); };
-  size(); draw();
-  new ResizeObserver(() => { size(); draw(); }).observe(hero);
-  // pause when the hero is off-screen or the tab is hidden
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }).observe(hero);
-  document.addEventListener('visibilitychange', run);
+  afterPaint(() => {
+    size(); draw();
+    new ResizeObserver(() => { size(); draw(); }).observe(hero);
+    // pause when the hero is off-screen or the tab is hidden
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }).observe(hero);
+    document.addEventListener('visibilitychange', run);
+  });
   hero.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; mouse.on = true; }, { passive: true });
   hero.addEventListener('pointerleave', () => { mouse.on = false; });
-  run();
 }
 
 /* ---------- scroll reveal (headings slide up, cards fade in staggered) ---------- */
@@ -415,7 +418,7 @@ const onScroll = () => {
   menuLinks.forEach((a, i) => a.classList.toggle('on', i === cur));
 };
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
-onScroll();
+afterPaint(onScroll);
 toTop.addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
 
 /* ---------- mobile menu ---------- */
@@ -515,7 +518,7 @@ if (zoomEls.length && !reduce) {
   const queue = () => { if (!zraf) zraf = requestAnimationFrame(zoom); };
   addEventListener('scroll', queue, { passive: true });
   addEventListener('resize', queue);
-  zoom();
+  afterPaint(zoom);
 }
 
 /* ---------- experience timeline: horizontal on desktop (prev/next + drag) ---------- */
@@ -524,16 +527,20 @@ if (tlBox && tlPrev && tlNext) {
   const wide = matchMedia('(min-width: 901px)');
   const card = () => $('.ti', tlBox);
   const step = () => (card() ? card().getBoundingClientRect().width + 24 : tlBox.clientWidth);
+  let traf = 0;
   const update = () => {
+    traf = 0;
+    if (!wide.matches) return; // the buttons only show on the horizontal (desktop) timeline
     const max = tlBox.scrollWidth - tlBox.clientWidth - 2;
     tlPrev.disabled = tlBox.scrollLeft <= 2;
     tlNext.disabled = tlBox.scrollLeft >= max;
   };
   tlPrev.addEventListener('click', () => tlBox.scrollBy({ left: -step(), behavior: reduce ? 'auto' : 'smooth' }));
   tlNext.addEventListener('click', () => tlBox.scrollBy({ left: step(), behavior: reduce ? 'auto' : 'smooth' }));
-  tlBox.addEventListener('scroll', update, { passive: true });
-  addEventListener('resize', update);
-  update();
+  const queueUpdate = () => { if (!traf) traf = requestAnimationFrame(update); };
+  tlBox.addEventListener('scroll', queueUpdate, { passive: true });
+  addEventListener('resize', queueUpdate);
+  afterPaint(update);
 
   // drag to scroll with the mouse (touch already scrolls natively)
   let down = null, moved = false;
