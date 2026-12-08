@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weather Forecasting App (Case Study) · Aryan Shrivastava</title>
+<meta name="description" content="A clean weather app built with JavaScript and a weather API: search any city for current conditions and an upcoming forecast.">
+<meta name="author" content="Aryan Shrivastava">
+<meta name="theme-color" content="#0c0d11">
+<!-- TODO: after deploying, replace https://aryan-shrivastava.vercel.app with your real domain (README explains how) -->
+<link rel="canonical" href="https://aryan-shrivastava.vercel.app/projects/weather.html">
+
+<!-- Open Graph / link previews (WhatsApp, LinkedIn) -->
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://aryan-shrivastava.vercel.app/projects/weather.html">
+<meta property="og:title" content="Weather Forecasting App (Case Study) · Aryan Shrivastava">
+<meta property="og:description" content="A clean weather app built with JavaScript and a weather API: search any city for current conditions and an upcoming forecast.">
+<meta property="og:site_name" content="Aryan Shrivastava">
+<meta property="og:image" content="https://aryan-shrivastava.vercel.app/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aryan Shrivastava – Software Developer · Python · React · Next.js">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Weather Forecasting App (Case Study) · Aryan Shrivastava">
+<meta name="twitter:description" content="A clean weather app built with JavaScript and a weather API: search any city for current conditions and an upcoming forecast.">
+<meta name="twitter:image" content="https://aryan-shrivastava.vercel.app/assets/og-image.png">
+
+<!-- Vercel Web Analytics -->
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script>document.documentElement.classList.add('js')</script>
+<script>try{var a=localStorage.getItem('accent');if(a&&a!=='coral')document.documentElement.dataset.accent=a}catch(e){}</script>
+
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div id="bar"></div><div id="glow"></div>
+<div class="cursor-dot" aria-hidden="true"></div><div class="cursor-ring" aria-hidden="true"></div>
+
+<nav id="nav" aria-label="Main"><div class="nv">
+  <a class="logo" href="../index.html"><b>AS</b>Aryan</a>
+  <div class="links">
+    <a href="../index.html#about">About</a><a href="../index.html#skills">Skills</a><a href="../index.html#work">Experience</a><a href="../index.html#projects">Projects</a><a href="../index.html#marketing">Marketing</a><a href="../index.html#edu">Education</a><a href="../index.html#certificates">Certificates</a><a href="../index.html#contact">Contact</a>
+  </div>
+  <a class="btn sm nav-cta mag" href="../assets/Aryan_Shrivastava_Resume.pdf" target="_blank" rel="noopener" aria-label="Download Resume (opens in a new tab)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg><span class="cta-long">Download </span>Resume</a>
+  <a class="btn sm p hire mag" href="../index.html#contact">Hire me</a>
+  <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="menu"><span></span><span></span></button>
+</div></nav>
+
+<div class="scrim" id="scrim"></div>
+<aside class="menu" id="menu" aria-label="Menu" inert>
+  <div class="menu-top"><span class="logo"><b>AS</b>Aryan</span><button class="menu-close" type="button" aria-label="Close menu">✕</button></div>
+  <div class="menu-links">
+    <a href="../index.html#about"><i>01</i>About</a><a href="../index.html#skills"><i>02</i>Skills</a><a href="../index.html#work"><i>03</i>Experience</a><a href="../index.html#projects"><i>04</i>Projects</a><a href="../index.html#marketing"><i>05</i>Marketing</a><a href="../index.html#edu"><i>06</i>Education</a><a href="../index.html#certificates"><i>07</i>Certificates</a><a href="../index.html#contact"><i>08</i>Contact</a>
+  </div>
+  <div class="menu-cta"><a class="btn p hire" href="../index.html#contact">Hire me</a><a class="btn" href="../assets/Aryan_Shrivastava_Resume.pdf" target="_blank" rel="noopener">Download Resume</a></div>
+  <div class="menu-social"><a href="https://www.linkedin.com/in/aryan-shrivastava-a0594029a" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/Aryaannnn" target="_blank" rel="noopener">GitHub</a><a href="mailto:aryan2004bhopal@gmail.com">Email</a></div>
+</aside>
+
+<header class="band hero cs-hero" id="top">
+  <canvas id="net" aria-hidden="true"></canvas>
+  <div class="wrap cs-hg">
+   <div class="cs-copy">
+    <a class="crumb" href="../index.html#projects">← Back to projects</a>
+    <p class="eyebrow">Case study · 02 / 04</p>
+    <h1>Weather <em>Forecasting</em> App</h1>
+    <p class="cs-sum">Search any city and instantly see current conditions and the upcoming forecast, in a clean, easy-to-read interface.</p>
+    <div class="chips"><span class="chip">JavaScript</span><span class="chip">Weather API</span><span class="chip">HTML and CSS</span></div>
+        <!-- TODO: fill in real results for the weather app -->
+    <div class="results"><span class="res-k">Results</span><ul><li><b>__</b> cities searched</li><li>Loads in <b>__</b> s</li><li>Built in <b>__</b> weeks</li></ul></div>
+    <div class="cs-cta">
+      <!-- TODO: add your live demo link, then remove the comment markers around the button below -->
+      <!-- <a class="btn p mag" href="https://YOUR-WEATHER-APP-LINK" target="_blank" rel="noopener">Live demo ↗</a> -->
+      <!-- TODO: link straight to the weather app repository instead of your GitHub profile -->
+      <a class="btn p mag" href="https://github.com/Aryaannnn" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    <div class="mk-meta"><span><small>Role</small><b>Solo developer</b></span><span><small>Type</small><b>Front-end website</b></span></div>
+   </div>
+   <div class="cs-devices"><div class="mock duo"><div class="laptop"><div class="lid"><div class="scr"><div class="ph"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7cc4ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg><span>Desktop screenshot</span><code>assets/projects/weather-1.jpg</code></div><img src="../assets/projects/weather-1.jpg" alt="Weather Forecasting App on a laptop" loading="lazy" decoding="async" width="1280" height="800"></div></div><div class="base"></div></div><div class="phone"><div class="scr"><div class="ph"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7cc4ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span>Mobile</span><code>assets/projects/weather-mobile.jpg</code></div><img src="../assets/projects/weather-mobile.jpg" alt="Weather Forecasting App on a phone" loading="lazy" decoding="async" width="390" height="844"></div></div></div></div>
+  </div>
+</header>
+
+<main id="main">
+<section class="band cs-body"><div class="wrap">
+
+  <div class="cs-block ">
+    <div class="cs-side"><div><span class="cs-num">01</span><h2 class="h-rv"><span>Problem</span></h2></div></div>
+    <div class="cs-main rv">
+      <!-- TODO: confirm or edit this to match why you built the app -->
+      <p>Most weather sites are crowded with ads and menus. I wanted a <b>clean, fast app</b> where you type a city and immediately see what matters: the current conditions and what is coming next.</p>
+    </div>
+  </div>
+  <div class="cs-block ">
+    <div class="cs-side"><div><span class="cs-num">02</span><h2 class="h-rv"><span>Solution</span></h2></div></div>
+    <div class="cs-main rv">
+      <!-- TODO: name the weather API you used (for example OpenWeatherMap) -->
+      <p>A lightweight website built with <b>HTML, CSS and JavaScript</b> that calls a <b>weather API</b>, then turns the response into a simple, readable dashboard. No frameworks, so it loads quickly on any phone.</p>
+    </div>
+  </div>
+  <div class="cs-block ">
+    <div class="cs-side"><div><span class="cs-num">03</span><h2 class="h-rv"><span>Key features</span></h2></div></div>
+    <div class="cs-main rv">
+      <!-- TODO: remove any feature your app does not have, and add the ones it does -->
+<div class="feat-grid"><div class="fcard glass rv"><div class="fi" aria-hidden="true">🔎</div><h3>City search</h3><p>Search any city in the world and get results in a second.</p></div><div class="fcard glass rv"><div class="fi" aria-hidden="true">🌡️</div><h3>Current conditions</h3><p>Temperature, feels-like, humidity, wind speed and a short description.</p></div><div class="fcard glass rv"><div class="fi" aria-hidden="true">📅</div><h3>Upcoming forecast</h3><p>A forecast for the coming days so you can plan ahead.</p></div><div class="fcard glass rv"><div class="fi" aria-hidden="true">🌦️</div><h3>Weather icons</h3><p>Icons that change with the conditions, so you can read it at a glance.</p></div><div class="fcard glass rv"><div class="fi" aria-hidden="true">⚠️</div><h3>Friendly errors</h3><p>Clear messages for unknown cities or network problems instead of a blank screen.</p></div><div class="fcard glass rv"><div class="fi" aria-hidden="true">📱</div><h3>Responsive layout</h3><p>Designed to work well on phones, tablets and desktops.</p></div></div>
+    </div>
+  </div>
+  <div class="cs-block ">
+    <div class="cs-side"><div><span class="cs-num">04</span><h2 class="h-rv"><span>Tech stack</span></h2></div></div>
+    <div class="cs-main rv">
+<div class="tech"><div><b>JavaScript</b><span>Fetching data with async/await and updating the page</span></div><div><b>Weather API</b><span>Live weather and forecast data (TODO: name the API)</span></div><div><b>HTML and CSS</b><span>Layout, responsive design and styling</span></div></div>
+    </div>
+  </div>
+  <div class="cs-block ">
+    <div class="cs-side"><div><span class="cs-num">05</span><h2 class="h-rv"><span>Challenges I solved</span></h2></div></div>
+    <div class="cs-main rv">
+      <!-- TODO: replace with your real challenges -->
+<div class="feat-grid"><div class="fcard glass rv"><div class="fi" aria-hidden="true">⏳</div><h3>Working with async data</h3><p>Showing a loading state and handling slow or failed requests cleanly.</p></div><div class="fcard glass rv"><div class="fi" aria-hidden="true">🧩</div><h3>Shaping API responses</h3><p>Turning a large JSON response into just the few numbers people care about.</p></div><div class="fcard glass rv"><div class="fi" aria-hidden="true">🔑</div><h3>Keeping the API key safe</h3><p>Avoiding exposing the key in public code where possible.</p></div></div>
+    </div>
+  </div>
+  <div class="cs-block ">
+    <div class="cs-side"><div><span class="cs-num">06</span><h2 class="h-rv"><span>What I learned</span></h2></div></div>
+    <div class="cs-main rv">
+<ul class="cs-list"><li><span><b>Working with REST APIs</b>: requests, JSON and error handling.</span></li><li><span><b>async/await</b> and how to keep the interface responsive while data loads.</span></li><li><span><b>DOM updates</b> and building a clean, responsive layout without a framework.</span></li></ul>
+    </div>
+  </div>
+  <div class="cs-block ">
+    <div class="cs-side"><div><span class="cs-num">07</span><h2 class="h-rv"><span>Screenshots</span></h2></div></div>
+    <div class="cs-main rv">
+      <!-- Screenshots: save them as assets/projects/weather-1.jpg, assets/projects/weather-2.jpg, assets/projects/weather-3.jpg, assets/projects/weather-4.jpg (16:10 works best). Missing files show a placeholder. -->
+      <div class="gallery">
+        <div class="g-head"><p>Swipe or use the arrows. Click a screenshot to enlarge it.</p>
+          <div class="g-nav"><button class="g-btn g-prev" type="button" aria-label="Previous screenshot">←</button><button class="g-btn g-next" type="button" aria-label="Next screenshot">→</button></div></div>
+        <div class="g-track" tabindex="0" aria-label="Screenshots">
+        <figure class="shot">
+          <div class="frame">
+            <div class="ph"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7cc4ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-8 8"/></svg><span>Screenshot coming soon</span><code>assets/projects/weather-1.jpg</code></div>
+            <button class="zoom" type="button" aria-label="Enlarge screenshot: Search screen"><img src="../assets/projects/weather-1.jpg" alt="Search screen" loading="lazy" decoding="async" width="1280" height="800"></button>
+          </div>
+          <figcaption>Search screen</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="frame">
+            <div class="ph"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7cc4ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-8 8"/></svg><span>Screenshot coming soon</span><code>assets/projects/weather-2.jpg</code></div>
+            <button class="zoom" type="button" aria-label="Enlarge screenshot: Current conditions"><img src="../assets/projects/weather-2.jpg" alt="Current conditions" loading="lazy" decoding="async" width="1280" height="800"></button>
+          </div>
+          <figcaption>Current conditions</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="frame">
+            <div class="ph"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7cc4ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-8 8"/></svg><span>Screenshot coming soon</span><code>assets/projects/weather-3.jpg</code></div>
+            <button class="zoom" type="button" aria-label="Enlarge screenshot: Upcoming forecast"><img src="../assets/projects/weather-3.jpg" alt="Upcoming forecast" loading="lazy" decoding="async" width="1280" height="800"></button>
+          </div>
+          <figcaption>Upcoming forecast</figcaption>
+        </figure>
+        <figure class="shot">
+          <div class="frame">
+            <div class="ph"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7cc4ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-8 8"/></svg><span>Screenshot coming soon</span><code>assets/projects/weather-4.jpg</code></div>
+            <button class="zoom" type="button" aria-label="Enlarge screenshot: Mobile view"><img src="../assets/projects/weather-4.jpg" alt="Mobile view" loading="lazy" decoding="async" width="1280" height="800"></button>
+          </div>
+          <figcaption>Mobile view</figcaption>
+        </figure>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="pager" aria-label="More projects">
+    <a class="glass rv" href="../index.html#projects"><small>← Back to</small><b>All projects</b></a>
+    <a class="glass rv next" href="resume-maker.html"><small>Next project →</small><b>Resume Maker</b></a>
+  </nav>
+</div></section>
+</main>
+
+<footer>© 2026 Aryan Shrivastava · Built with code and coffee in Indore</footer>
+
+<a class="wa-fab" href="https://wa.me/916260294947?text=Hi%20Aryan%2C%20I%20saw%20your%20portfolio" target="_blank" rel="noopener" aria-label="Chat with me on WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16.04 3C9.06 3 3.4 8.66 3.4 15.63c0 2.23.58 4.4 1.69 6.32L3.3 28.5l6.73-1.76a12.6 12.6 0 006.01 1.53h.01c6.97 0 12.64-5.66 12.64-12.63C28.69 8.66 23.02 3 16.04 3zm0 23.13h-.01a10.5 10.5 0 01-5.35-1.47l-.38-.23-4 1.05 1.07-3.9-.25-.4a10.45 10.45 0 01-1.6-5.55c0-5.8 4.72-10.51 10.53-10.51 5.8 0 10.52 4.71 10.52 10.51 0 5.8-4.72 10.5-10.53 10.5zm5.77-7.87c-.32-.16-1.87-.92-2.16-1.03-.29-.1-.5-.16-.71.16-.21.32-.82 1.03-1 1.24-.18.21-.37.24-.69.08-.32-.16-1.33-.49-2.54-1.57-.94-.84-1.57-1.87-1.75-2.19-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.55.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.55-.08-.16-.71-1.71-.97-2.34-.26-.62-.52-.53-.71-.54h-.61c-.21 0-.55.08-.84.4-.29.32-1.1 1.08-1.1 2.62 0 1.55 1.13 3.04 1.28 3.25.16.21 2.22 3.39 5.38 4.75.75.32 1.34.52 1.8.66.75.24 1.44.21 1.98.13.6-.09 1.87-.77 2.13-1.5.26-.74.26-1.37.18-1.5-.08-.13-.29-.21-.61-.37z"/></svg>
+  <span class="wa-tip">Chat with me</span>
+</a>
+
+<button class="to-top" type="button" aria-label="Back to top">
+  <svg viewBox="0 0 52 52" aria-hidden="true"><circle class="tt-bg" cx="26" cy="26" r="23"/><circle class="tt-ring" cx="26" cy="26" r="23"/></svg>
+  <span aria-hidden="true">↑</span>
+</button>
+
+<script src="../js/script.js"></script>
+</body>
+</html>

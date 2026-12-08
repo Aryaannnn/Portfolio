@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# TODO: replace with your real domain after deploying
+Sitemap: https://aryan-shrivastava.vercel.app/sitemap.xml
