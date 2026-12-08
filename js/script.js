@@ -375,8 +375,11 @@ $$('.flow').forEach(f => {
 const bar = $('#bar'), nav = $('#nav'), toTop = $('.to-top'), ring = $('.tt-ring');
 const RING = 2 * Math.PI * 23;
 const navLinks = $$('.links a'), menuLinks = $$('.menu-links a');
-// only same-page links ("#about") can be highlighted; links to other pages ("../index.html#about") are skipped
-const secs = navLinks.map(a => { const h = a.getAttribute('href'); return h.startsWith('#') ? $(h) : null; });
+// every section the menu panel lists (the top bar shows only some of them);
+// only same-page links ("#about") can be highlighted, links to other pages ("../index.html#about") are skipped
+const secs = menuLinks.map(a => { const h = a.getAttribute('href'); return h.startsWith('#') ? $(h) : null; });
+// sections with no link of their own in the top bar light up the link they are reached from
+const parentLink = { products: 'work' };
 let ticking = false;
 const onScroll = () => {
   ticking = false;
@@ -388,7 +391,9 @@ const onScroll = () => {
   let cur = -1;
   secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top < 160) cur = i; });
   if (max > 0 && y >= max - 4 && secs[secs.length - 1]) cur = secs.length - 1; // the last section is short: mark it once the page bottom is reached
-  navLinks.forEach((a, i) => a.classList.toggle('on', i === cur));
+  const id = cur >= 0 ? secs[cur].id : '';
+  const topId = parentLink[id] || id;
+  navLinks.forEach(a => a.classList.toggle('on', !!id && a.getAttribute('href') === '#' + topId));
   menuLinks.forEach((a, i) => a.classList.toggle('on', i === cur));
 };
 addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
