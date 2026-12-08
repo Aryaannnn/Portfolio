@@ -105,7 +105,7 @@ nav{position:sticky;top:0;z-index:50;background:rgba(12,13,17,.6);backdrop-filte
 nav.s{border-color:var(--line);background:rgba(12,13,17,.78)}
 .nv{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:20px;min-height:var(--nav-h);padding:0 max(5vw,16px)}
 .logo{font:800 20px Sora,sans-serif;text-decoration:none;display:flex;align-items:center;gap:10px;flex:none;white-space:nowrap}
-.logo b{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--acc);color:#1a0b06;font-size:16px;box-shadow:0 8px 24px -10px rgba(var(--acc-rgb),.8)}
+.logo b{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--acc);color:#1a0b06;font-size:16px;box-shadow:0 8px 24px -10px rgba(var(--acc-rgb),.8)}
 .links{display:flex;gap:2px;margin-left:auto}
 .links a{text-decoration:none;color:var(--mute);font-weight:500;font-size:15px;padding:10px 11px;position:relative;transition:color .2s}
 .links a::after{content:"";position:absolute;left:11px;right:11px;bottom:4px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--acc),var(--sky));transform:scaleX(0);transition:transform .35s var(--ease)}
