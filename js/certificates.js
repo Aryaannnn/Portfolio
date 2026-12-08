@@ -20,7 +20,8 @@ window.CERTIFICATES = [
     date: 'Jan – May 2026 · 14 weeks',
     image: 'assets/certificates/ibm.jpg',
     pdf: 'assets/Aryan_Shrivastava_IBM_Internship_Certificate.pdf',
-    logo: 'assets/certificates/ibm-business-partner.jpg', // taken from the certificate itself
+    width: 1546, height: 2089,
+    logo: 'assets/certificates/ibm-business-partner.jpg', logoWidth: 352, logoHeight: 127, // taken from the certificate itself
     logoAlt: 'IBM Business Partner logo'
   }
   // , {

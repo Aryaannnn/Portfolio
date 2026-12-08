@@ -7,35 +7,38 @@
 <meta name="description" content="A clean weather app built with JavaScript and a weather API: search any city for current conditions and an upcoming forecast.">
 <meta name="author" content="Aryan Shrivastava">
 <meta name="theme-color" content="#0c0d11">
-<!-- TODO: after deploying, replace https://aryan-shrivastava.vercel.app with your real domain (README explains how) -->
-<link rel="canonical" href="https://aryan-shrivastava.vercel.app/projects/weather.html">
+<!-- site address = GitHub Pages; if you move to your own domain, replace https://aryaannnn.github.io/Portfolio everywhere (README explains how) -->
+<link rel="canonical" href="https://aryaannnn.github.io/Portfolio/projects/weather.html">
 
 <!-- Open Graph / link previews (WhatsApp, LinkedIn) -->
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://aryan-shrivastava.vercel.app/projects/weather.html">
+<meta property="og:url" content="https://aryaannnn.github.io/Portfolio/projects/weather.html">
 <meta property="og:title" content="Weather Forecasting App (Case Study) · Aryan Shrivastava">
 <meta property="og:description" content="A clean weather app built with JavaScript and a weather API: search any city for current conditions and an upcoming forecast.">
 <meta property="og:site_name" content="Aryan Shrivastava">
-<meta property="og:image" content="https://aryan-shrivastava.vercel.app/assets/og-image.png">
+<meta property="og:image" content="https://aryaannnn.github.io/Portfolio/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Aryan Shrivastava – Software Developer · Python · React · Next.js">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Weather Forecasting App (Case Study) · Aryan Shrivastava">
 <meta name="twitter:description" content="A clean weather app built with JavaScript and a weather API: search any city for current conditions and an upcoming forecast.">
-<meta name="twitter:image" content="https://aryan-shrivastava.vercel.app/assets/og-image.png">
+<meta name="twitter:image" content="https://aryaannnn.github.io/Portfolio/assets/og-image.png">
 
 <!-- Vercel Web Analytics -->
-<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-<script defer src="/_vercel/insights/script.js"></script>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+// only load Vercel Analytics on Vercel; on GitHub Pages / Netlify / localhost the file does not exist (404)
+if (!/(github\.io|netlify\.app|localhost|127\.0\.0\.1)$/.test(location.hostname) && location.protocol !== 'file:') { var vs = document.createElement('script'); vs.defer = true; vs.src = '/_vercel/insights/script.js'; document.head.appendChild(vs); }</script>
 <script>document.documentElement.classList.add('js')</script>
 <script>try{var a=localStorage.getItem('accent');if(a&&a!=='coral')document.documentElement.dataset.accent=a}catch(e){}</script>
 
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/style.css?v=7">
+<!-- fonts: loaded at low priority and applied without blocking the first paint; the CSS has size-matched fallbacks so nothing jumps -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="../css/style.css?v=9">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -108,7 +111,7 @@
     <div class="cs-side"><div><span class="cs-num">03</span><h2 class="h-rv"><span>Key features</span></h2></div></div>
     <div class="cs-main rv">
       <!-- TODO: remove any feature your app does not have, and add the ones it does -->
-<div class="feat-grid"><div class="fcard glass rv"><div class="fi" aria-hidden="true">🔎</div><h3>City search</h3><p>Search any city in the world and get results in a second.</p></div><div class="fcard glass rv"><div class="fi" aria-hidden="true">🌡️</div><h3>Current conditions</h3><p>Temperature, feels-like, humidity, wind speed and a short description.</p></div><div class="fcard glass rv"><div class="fi" aria-hidden="true">📅</div><h3>Upcoming forecast</h3><p>A forecast for the coming days so you can plan ahead.</p></div><div class="fcard glass rv"><div class="fi" aria-hidden="true">🌦️</div><h3>Weather icons</h3><p>Icons that change with the conditions, so you can read it at a glance.</p></div><div class="fcard glass rv"><div class="fi" aria-hidden="true">⚠️</div><h3>Friendly errors</h3><p>Clear messages for unknown cities or network problems instead of a blank screen.</p></div><div class="fcard glass rv"><div class="fi" aria-hidden="true">📱</div><h3>Responsive layout</h3><p>Designed to work well on phones, tablets and desktops.</p></div></div>
+<div class="feat-grid"><div class="fcard glass rv"><div class="fi" aria-hidden="true">🔎</div><h3>City search</h3><p>Search any city in the world and get results in seconds.</p></div><div class="fcard glass rv"><div class="fi" aria-hidden="true">🌡️</div><h3>Current conditions</h3><p>Temperature, feels-like, humidity, wind speed and a short description.</p></div><div class="fcard glass rv"><div class="fi" aria-hidden="true">📅</div><h3>Upcoming forecast</h3><p>A forecast for the coming days so you can plan ahead.</p></div><div class="fcard glass rv"><div class="fi" aria-hidden="true">🌦️</div><h3>Weather icons</h3><p>Icons that change with the conditions, so you can read it at a glance.</p></div><div class="fcard glass rv"><div class="fi" aria-hidden="true">⚠️</div><h3>Friendly errors</h3><p>Clear messages for unknown cities or network problems instead of a blank screen.</p></div><div class="fcard glass rv"><div class="fi" aria-hidden="true">📱</div><h3>Responsive layout</h3><p>Designed to work well on phones, tablets and desktops.</p></div></div>
     </div>
   </div>
   <div class="cs-block ">
@@ -121,7 +124,7 @@
     <div class="cs-side"><div><span class="cs-num">05</span><h2 class="h-rv"><span>Challenges I solved</span></h2></div></div>
     <div class="cs-main rv">
       <!-- TODO: replace with your real challenges -->
-<div class="feat-grid"><div class="fcard glass rv"><div class="fi" aria-hidden="true">⏳</div><h3>Working with async data</h3><p>Showing a loading state and handling slow or failed requests cleanly.</p></div><div class="fcard glass rv"><div class="fi" aria-hidden="true">🧩</div><h3>Shaping API responses</h3><p>Turning a large JSON response into just the few numbers people care about.</p></div><div class="fcard glass rv"><div class="fi" aria-hidden="true">🔑</div><h3>Keeping the API key safe</h3><p>Avoiding exposing the key in public code where possible.</p></div></div>
+<div class="feat-grid"><div class="fcard glass rv"><div class="fi" aria-hidden="true">⏳</div><h3>Working with async data</h3><p>Showing a loading state and handling slow or failed requests cleanly.</p></div><div class="fcard glass rv"><div class="fi" aria-hidden="true">🧩</div><h3>Shaping API responses</h3><p>Turning a large JSON response into just the few numbers people care about.</p></div><div class="fcard glass rv"><div class="fi" aria-hidden="true">🔑</div><h3>Keeping the API key safe</h3><p>Keeping the key out of public code where possible.</p></div></div>
     </div>
   </div>
   <div class="cs-block ">
@@ -190,6 +193,6 @@
   <span aria-hidden="true">↑</span>
 </button>
 
-<script src="../js/script.js?v=7"></script>
+<script defer src="../js/script.js?v=9"></script>
 </body>
 </html>

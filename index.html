@@ -4,31 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aryan Shrivastava · Portfolio</title>
-<meta name="description" content="Aryan Shrivastava – Software Developer at Skytec Global, Mumbai. I build websites with Python, Next.js, React.js and Node.js, from Razorpay-powered platforms to everyday tools, and run data-driven Meta ad campaigns.">
+<meta name="description" content="Aryan Shrivastava – Support Software Developer at Skytec Global, Mumbai. I build websites with Python, Next.js, React.js and Node.js, from Razorpay-powered platforms to everyday tools, and run data-driven Meta ad campaigns.">
 <meta name="author" content="Aryan Shrivastava">
 <meta name="theme-color" content="#0c0d11">
 
-<!-- TODO: after deploying, replace https://aryan-shrivastava.vercel.app with your real domain (README explains how) -->
-<link rel="canonical" href="https://aryan-shrivastava.vercel.app/">
+<!-- site address = GitHub Pages; if you move to your own domain, replace https://aryaannnn.github.io/Portfolio everywhere (README explains how) -->
+<link rel="canonical" href="https://aryaannnn.github.io/Portfolio/">
 
 <!-- Open Graph / link previews (WhatsApp, LinkedIn) -->
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://aryan-shrivastava.vercel.app/">
+<meta property="og:url" content="https://aryaannnn.github.io/Portfolio/">
 <meta property="og:title" content="Aryan Shrivastava – Software Developer">
-<meta property="og:description" content="Software Developer at Skytec Global, Mumbai. I build websites with Python, Next.js, React.js and Node.js, and run data-driven Meta ad campaigns.">
+<meta property="og:description" content="Support Software Developer at Skytec Global, Mumbai. I build websites with Python, Next.js, React.js and Node.js, and run data-driven Meta ad campaigns.">
 <meta property="og:site_name" content="Aryan Shrivastava">
-<meta property="og:image" content="https://aryan-shrivastava.vercel.app/assets/og-image.png">
+<meta property="og:image" content="https://aryaannnn.github.io/Portfolio/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Aryan Shrivastava – Software Developer · Python · React · Next.js">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Aryan Shrivastava – Software Developer">
-<meta name="twitter:description" content="Software Developer at Skytec Global, Mumbai. Python, Next.js, React.js, Node.js and Meta Ads.">
-<meta name="twitter:image" content="https://aryan-shrivastava.vercel.app/assets/og-image.png">
+<meta name="twitter:description" content="Support Software Developer at Skytec Global, Mumbai. Python, Next.js, React.js, Node.js and Meta Ads.">
+<meta name="twitter:image" content="https://aryaannnn.github.io/Portfolio/assets/og-image.png">
 
 <!-- Vercel Web Analytics (turn it on in the Vercel dashboard: Project → Analytics → Enable) -->
-<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-<script defer src="/_vercel/insights/script.js"></script>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+// only load Vercel Analytics on Vercel; on GitHub Pages / Netlify / localhost the file does not exist (404)
+if (!/(github\.io|netlify\.app|localhost|127\.0\.0\.1)$/.test(location.hostname) && location.protocol !== 'file:') { var vs = document.createElement('script'); vs.defer = true; vs.src = '/_vercel/insights/script.js'; document.head.appendChild(vs); }</script>
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Aryan Shrivastava","jobTitle":"Support Software Developer","worksFor":{"@type":"Organization","name":"Skytec Global"},"address":{"@type":"PostalAddress","addressLocality":"Mumbai","addressCountry":"IN"},"alumniOf":"Shri Vaishnav Vidyapeeth Vishwavidyalaya","sameAs":["https://www.linkedin.com/in/aryan-shrivastava-a0594029a","https://github.com/Aryaannnn"]}
@@ -40,8 +41,10 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/style.css?v=7">
+<!-- fonts: loaded at low priority and applied without blocking the first paint; the CSS has size-matched fallbacks so nothing jumps -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="css/style.css?v=9">
 </head>
 <body>
 
@@ -83,9 +86,9 @@
         <div class="hi"><span class="dot work"></span>Working at Skytec Global · Mumbai (on-site)</div>
         <div class="hi open"><span class="dot"></span>Open to opportunities</div>
       </div>
-      <h1 class="title" id="title"><span class="sr-only">Hi, I'm Aryan Shrivastava</span><span aria-hidden="true"><span class="w">Hi, I'm</span> <span class="nm"><span class="w">Aryan</span> <span class="w shine">Shrivastava</span></span></span></h1>
+      <h1 class="title" id="title"><span class="sr-only">Hi, I'm Aryan Shrivastava</span><span aria-hidden="true"><span class="w hi-pre">Hi, I'm</span><span class="nm"><span class="w">Aryan</span> <span class="w shine">Shrivastava</span></span></span></h1>
       <div class="typed"><span id="role">Software Developer</span><i></i></div>
-      <p class="sub">I build websites that people actually use, from payment-ready platforms to everyday tools. I write Python at work and React and Node.js after hours, and I know how to get a product in front of customers with digital marketing.</p>
+      <p class="sub">I'm a Support Software Developer at Skytec Global, Mumbai, where I work on LocateOS, an 811 ticket management platform. I build full-stack web apps with Python, React and Next.js, from payment-ready platforms like EDUVORA to everyday tools, and I know how to grow a product with Meta ads.</p>
       <div class="cta">
         <a class="btn p mag" href="#projects">View my projects →</a>
         <a class="btn mag" href="assets/Aryan_Shrivastava_Resume.pdf" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Download Resume</a>
@@ -100,8 +103,7 @@
           <div class="edh"><i></i><i></i><i></i><span>aryan.py</span></div>
           <pre id="code"></pre>
         </div>
-        <div class="fb fb1"><span class="fb-ic">🐍</span><div><b>Python</b><small>daily at Skytec Global</small></div></div>
-        <div class="fb fb2"><span class="fb-ic">📈</span><div><b>13.98x ROAS</b><small>confirmed, Meta Ads</small></div></div>
+        <div class="fb fb2"><span class="fb-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><div><b>13.98x ROAS</b><small>confirmed, Meta Ads</small></div></div>
       </div>
     </div>
   </div>
@@ -165,7 +167,7 @@
     <div class="ti ti-main glass rv">
       <div class="when">Oct 2026 – Present <span class="tag">Current</span></div>
       <h3>Support Software Developer</h3>
-      <div class="org">Skytec Global · Mumbai (On-site)</div>
+      <div class="org">Skytec Global · Mumbai (on-site)</div>
       <p class="ti-intro">I work on <b>LocateOS</b>, an 811 ticket management platform (mobile app + web dashboard) that helps utility locators find and mark underground lines before digging starts.</p>
       <ul>
         <li>Support and maintain LocateOS, an 811 "call before you dig" ticket management system, across both its mobile app and its web platform.</li>
@@ -188,7 +190,7 @@
       <a class="pl" href="#products">See products I work on ↓</a>
     </div>
     <div class="ti glass rv">
-      <div class="when">Jan 2026 to May 2026 · 14 weeks <span class="tag tag-sky">Certified</span></div>
+      <div class="when">Jan 2026 – May 2026 · 14 weeks <span class="tag tag-sky">Certified</span></div>
       <h3>Industry Project Intern</h3>
       <div class="org">IBM internship programme · Allsoft Solutions (IBM Business Partner)</div>
       <ul><li>Built a <b>Full Screen Weather Dashboard</b> as an industry-oriented project, from 28 January to 6 May 2026.</li><li>Worked with <b>IBM Watson Assistant</b> (conversational AI), the MERN stack, HTML, CSS and JavaScript.</li><li>Gained hands-on industry experience with professional development practices and Git workflows.</li></ul>
@@ -196,7 +198,7 @@
       <a class="pl" href="assets/Aryan_Shrivastava_IBM_Internship_Certificate.pdf" target="_blank" rel="noopener">View certificate ↗</a>
     </div>
     <div class="ti glass rv">
-      <div class="when">Feb 2025 to Apr 2026</div>
+      <div class="when">Feb 2025 – Apr 2026</div>
       <h3>Performance Marketer</h3>
       <div class="org">TopTrendX · Meta Ads</div>
       <ul><li>Planned and managed 8 Meta (Facebook and Instagram) ad sets for an e-commerce brand, reaching 1,83,570 people.</li><li>Set up Meta Pixel purchase tracking; the best ad set delivered a confirmed purchase ROAS of 13.98x.</li><li>Drove 7,625 link clicks at a 2.29% average link CTR on ₹5,561 of total spend.</li></ul>
@@ -477,7 +479,7 @@
   <span aria-hidden="true">↑</span>
 </button>
 
-<script src="js/certificates.js?v=6"></script>
-<script src="js/script.js?v=7"></script>
+<script defer src="js/certificates.js?v=9"></script>
+<script defer src="js/script.js?v=9"></script>
 </body>
 </html>

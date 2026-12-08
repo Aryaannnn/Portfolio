@@ -87,10 +87,10 @@ if (certGrid && Array.isArray(window.CERTIFICATES)) {
     <article class="cert-card glass rv" data-i="${i}">
       <div class="cert-thumb">
         <div class="ph">${ribbon}<span>Certificate image coming soon</span><code>${esc(c.image || '')}</code></div>
-        ${c.image ? `<img src="${esc(c.image)}" alt="${esc(c.title)} certificate" loading="lazy" decoding="async">` : ''}
+        ${c.image ? `<img src="${esc(c.image)}" alt="${esc(c.title)} certificate" width="${c.width || 1600}" height="${c.height || 1200}" loading="lazy" decoding="async">` : ''}
       </div>
       <div class="cert-info">
-        ${c.logo ? `<img class="cert-logo" src="${esc(c.logo)}" alt="${esc(c.logoAlt || '')}" loading="lazy" decoding="async">` : ''}
+        ${c.logo ? `<img class="cert-logo" src="${esc(c.logo)}" alt="${esc(c.logoAlt || '')}" width="${c.logoWidth || 300}" height="${c.logoHeight || 100}" loading="lazy" decoding="async">` : ''}
         <h3>${esc(c.title)}</h3>
         <div class="cert-issuer">${esc(c.issuer || '')}</div>
         <div class="cert-date">${esc(c.date || '')}</div>
@@ -193,6 +193,11 @@ if (form) {
     const body = { name: fields.name.el.value.trim(), email: fields.email.el.value.trim(), message: fields.message.el.value.trim(), company: $('#cf-company').value };
     try {
       const res = await fetch(form.getAttribute('action'), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      if (res.status === 404 || res.status === 405) { // no form backend on this host: open the email app with the message filled in
+        location.href = 'mailto:aryan2004bhopal@gmail.com?subject=' + encodeURIComponent('Portfolio enquiry from ' + body.name) + '&body=' + encodeURIComponent(body.message + '\n\n' + body.name + ' · ' + body.email);
+        show('ok', `${tick}<span><b>Almost there!</b> Your email app should open with the message ready. Just press send.</span>`);
+        return;
+      }
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) throw new Error(data.error || 'Request failed');
       form.reset(); Object.values(fields).forEach(f => setErr(f, ''));
@@ -249,7 +254,18 @@ const render = n => { let left = n, out = ''; for (const [t, c] of seg) { if (le
 const total = seg.reduce((a, [t]) => a + t.length, 0);
 if (code) {
   if (reduce) code.innerHTML = render(total);
-  else { let n = 0; const step = () => { n += 1; code.innerHTML = render(n) + '<span class="cur"></span>'; if (n < total) setTimeout(step, n % 7 === 0 ? 55 : 22); else setTimeout(() => { n = 0; step(); }, 6000); }; setTimeout(step, 900); }
+  else {
+    let n = 0, onScreen = true, waiting = false;
+    const step = () => {
+      if (!onScreen || document.hidden) { waiting = true; return; }
+      n = Math.min(total, n + 3); code.innerHTML = render(n) + '<span class="cur"></span>';
+      if (n < total) setTimeout(step, 70); else setTimeout(() => { n = 0; step(); }, 6000);
+    };
+    const resume = () => { if (waiting && onScreen && !document.hidden) { waiting = false; step(); } };
+    new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; resume(); }).observe(code);
+    document.addEventListener('visibilitychange', resume);
+    setTimeout(step, 1400);
+  }
 }
 
 /* ---------- particle network in the hero ---------- */
@@ -265,7 +281,7 @@ if (hero && cv && cv.getContext) {
     W = r.width; H = r.height; dpr = Math.min(devicePixelRatio || 1, 2);
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const want = Math.round(Math.min(W < 640 ? 38 : 95, (W * H) / 13000));
+    const want = Math.round(Math.min(W < 640 ? 20 : 50, (W * H) / 24000));
     while (pts.length < want) pts.push(make());
     pts.length = want;
     pts.forEach(p => { p.x = Math.min(p.x, W); p.y = Math.min(p.y, H); });
@@ -289,25 +305,27 @@ if (hero && cv && cv.getContext) {
       for (let j = i + 1; j < pts.length; j++) {
         const b = pts[j], dx = a.x - b.x, dy = a.y - b.y, d2 = dx * dx + dy * dy;
         if (d2 < LINK * LINK) {
-          ctx.strokeStyle = `rgba(124,196,255,${(1 - Math.sqrt(d2) / LINK) * .22})`;
+          ctx.strokeStyle = `rgba(124,196,255,${(1 - Math.sqrt(d2) / LINK) * .11})`;
           ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
         }
       }
       if (mouse.on) {
         const d = Math.hypot(mouse.x - a.x, mouse.y - a.y);
         if (d < MOUSE_R) {
-          ctx.strokeStyle = `rgba(${accRGB},${(1 - d / MOUSE_R) * .5})`;
+          ctx.strokeStyle = `rgba(${accRGB},${(1 - d / MOUSE_R) * .28})`;
           ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
         }
       }
     }
     for (const p of pts) {
-      ctx.fillStyle = p.c ? `rgba(${accRGB},.85)` : 'rgba(124,196,255,.7)';
+      ctx.fillStyle = p.c ? `rgba(${accRGB},.5)` : 'rgba(124,196,255,.4)';
       ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
     }
   };
   const loop = () => { draw(); raf = requestAnimationFrame(loop); };
-  const run = () => { cancelAnimationFrame(raf); raf = 0; if (!reduce && visible && !document.hidden) raf = requestAnimationFrame(loop); };
+  // touch devices (phones, tablets) get a still network: saves battery and keeps the page fast
+  const animate = !reduce && finePointer;
+  const run = () => { cancelAnimationFrame(raf); raf = 0; if (animate && visible && !document.hidden) raf = requestAnimationFrame(loop); };
   size(); draw();
   new ResizeObserver(() => { size(); draw(); }).observe(hero);
   // pause when the hero is off-screen or the tab is hidden
@@ -418,7 +436,7 @@ matchMedia('(min-width: 1201px)').addEventListener('change', e => { if (e.matche
 
 /* ---------- copy buttons ---------- */
 $$('.cp').forEach(b => b.addEventListener('click', async () => {
-  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied ✓'; } catch (e) { b.textContent = 'Select text'; }
+  try { await navigator.clipboard.writeText(b.dataset.copy); b.textContent = 'Copied ✓'; } catch (e) { b.textContent = 'Copy failed'; }
   setTimeout(() => { b.textContent = 'Copy'; }, 1800);
 }));
 
@@ -426,16 +444,20 @@ $$('.cp').forEach(b => b.addEventListener('click', async () => {
 if (finePointer && !reduce) {
   doc.classList.add('has-cursor');
   const dot = $('.cursor-dot'), ringEl = $('.cursor-ring'), glow = $('#glow');
-  let mx = -100, my = -100, rx = -100, ry = -100;
+  let mx = -100, my = -100, rx = -100, ry = -100, followRaf = 0;
   addEventListener('pointermove', e => {
     mx = e.clientX; my = e.clientY;
     dot.style.transform = `translate(${mx}px,${my}px)`;
     glow.style.left = mx + 'px'; glow.style.top = my + 'px';
     doc.classList.remove('cursor-hidden');
+    doc.classList.toggle('in-nav', !!(e.target.closest && e.target.closest('nav, .menu')));
+    if (!followRaf) followRaf = requestAnimationFrame(follow);
   }, { passive: true });
   document.addEventListener('pointerleave', () => doc.classList.add('cursor-hidden'));
-  const follow = () => { rx += (mx - rx) * .18; ry += (my - ry) * .18; ringEl.style.transform = `translate(${rx}px,${ry}px)`; requestAnimationFrame(follow); };
-  follow();
+  const follow = () => {
+    rx += (mx - rx) * .18; ry += (my - ry) * .18; ringEl.style.transform = `translate(${rx}px,${ry}px)`;
+    followRaf = Math.abs(mx - rx) + Math.abs(my - ry) > .3 ? requestAnimationFrame(follow) : 0;
+  };
   const hoverSel = 'a, button, .chip, .mag';
   document.addEventListener('pointerover', e => { if (e.target.closest(hoverSel)) ringEl.classList.add('big'); });
   document.addEventListener('pointerout', e => { if (e.target.closest(hoverSel) && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest(hoverSel))) ringEl.classList.remove('big'); });
@@ -606,4 +628,10 @@ if (tlBox && tlPrev && tlNext) {
   document.addEventListener('click', e => { if (!pop.hidden && !wrap.contains(e.target)) close(false); });
 }
 
+
+/* ---------- pause looping CSS animations while their section is off-screen ---------- */
+if ('IntersectionObserver' in window) {
+  const ao = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('anim-off', !e.isIntersecting)));
+  $$('.hero, .marquee, .nf').forEach(el => ao.observe(el));
+}
 })();

@@ -63,9 +63,18 @@ Open `js/certificates.js` and add an object to the list:
 
 Search the project for `TODO` to find the places that need your real details: the Results numbers (`__`), the LocateOS "View app" / "View website" links (`LOCATEOS_APP_LINK`, `LOCATEOS_WEB_LINK`), the Python project card, GitHub repo links, live demo links for the Weather and Resume Maker apps, and the feature lists on those two pages.
 
+**Still missing (the site links to these):**
+
+- `assets/Aryan_Shrivastava_Resume.pdf`: every Resume button opens this file, so add it first.
+- Project screenshots in `assets/projects/` (see the table above) and `locateos-app.jpg` / `locateos-web.jpg`.
+- The EDUVORA live demo (eduvora-counselling.vercel.app) currently shows Vercel's "Payment required / deployment disabled" page: re-enable it in Vercel or remove the Live link.
+
+**Contact form:** it sends through `/api/contact`, which only exists on Vercel. On GitHub Pages the form falls back to opening the visitor's email app with the message filled in.
+
+
 ## Your domain
 
-Link previews need absolute URLs, so the pages, `sitemap.xml` and `robots.txt` use `https://aryan-shrivastava.vercel.app`. After your first deploy, if your Vercel address is different, find and replace that text across the project with your real domain.
+Link previews need absolute URLs, so the pages, `sitemap.xml` and `robots.txt` use the live GitHub Pages address `https://aryaannnn.github.io/Portfolio`. If you move to your own domain, find and replace that text across the project.
 
 ## Contact form setup (Resend)
 

@@ -7,35 +7,38 @@
 <meta name="description" content="A React.js resume builder with a guided form, live preview and download, built to help freshers create a professional resume in minutes.">
 <meta name="author" content="Aryan Shrivastava">
 <meta name="theme-color" content="#0c0d11">
-<!-- TODO: after deploying, replace https://aryan-shrivastava.vercel.app with your real domain (README explains how) -->
-<link rel="canonical" href="https://aryan-shrivastava.vercel.app/projects/resume-maker.html">
+<!-- site address = GitHub Pages; if you move to your own domain, replace https://aryaannnn.github.io/Portfolio everywhere (README explains how) -->
+<link rel="canonical" href="https://aryaannnn.github.io/Portfolio/projects/resume-maker.html">
 
 <!-- Open Graph / link previews (WhatsApp, LinkedIn) -->
 <meta property="og:type" content="article">
-<meta property="og:url" content="https://aryan-shrivastava.vercel.app/projects/resume-maker.html">
+<meta property="og:url" content="https://aryaannnn.github.io/Portfolio/projects/resume-maker.html">
 <meta property="og:title" content="Resume Maker (Case Study) · Aryan Shrivastava">
 <meta property="og:description" content="A React.js resume builder with a guided form, live preview and download, built to help freshers create a professional resume in minutes.">
 <meta property="og:site_name" content="Aryan Shrivastava">
-<meta property="og:image" content="https://aryan-shrivastava.vercel.app/assets/og-image.png">
+<meta property="og:image" content="https://aryaannnn.github.io/Portfolio/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Aryan Shrivastava – Software Developer · Python · React · Next.js">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Resume Maker (Case Study) · Aryan Shrivastava">
 <meta name="twitter:description" content="A React.js resume builder with a guided form, live preview and download, built to help freshers create a professional resume in minutes.">
-<meta name="twitter:image" content="https://aryan-shrivastava.vercel.app/assets/og-image.png">
+<meta name="twitter:image" content="https://aryaannnn.github.io/Portfolio/assets/og-image.png">
 
 <!-- Vercel Web Analytics -->
-<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
-<script defer src="/_vercel/insights/script.js"></script>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+// only load Vercel Analytics on Vercel; on GitHub Pages / Netlify / localhost the file does not exist (404)
+if (!/(github\.io|netlify\.app|localhost|127\.0\.0\.1)$/.test(location.hostname) && location.protocol !== 'file:') { var vs = document.createElement('script'); vs.defer = true; vs.src = '/_vercel/insights/script.js'; document.head.appendChild(vs); }</script>
 <script>document.documentElement.classList.add('js')</script>
 <script>try{var a=localStorage.getItem('accent');if(a&&a!=='coral')document.documentElement.dataset.accent=a}catch(e){}</script>
 
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../css/style.css?v=7">
+<!-- fonts: loaded at low priority and applied without blocking the first paint; the CSS has size-matched fallbacks so nothing jumps -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"></noscript>
+<link rel="stylesheet" href="../css/style.css?v=9">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -81,7 +84,7 @@
       <!-- TODO: link straight to the resume maker repository instead of your GitHub profile -->
       <a class="btn p mag" href="https://github.com/Aryaannnn" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
-    <div class="mk-meta"><span><small>Role</small><b>Solo developer</b></span><span><small>Type</small><b>React website</b></span></div>
+    <div class="mk-meta"><span><small>Role</small><b>Solo developer</b></span><span><small>Type</small><b>React.js website</b></span></div>
    </div>
    <div class="cs-devices"><div class="mock duo"><div class="laptop"><div class="lid"><div class="scr"><div class="ph"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7cc4ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg><span>Desktop screenshot</span><code>assets/projects/resume-maker-1.jpg</code></div><img src="../assets/projects/resume-maker-1.jpg" alt="Resume Maker on a laptop" loading="lazy" decoding="async" width="1280" height="800"></div></div><div class="base"></div></div><div class="phone"><div class="scr"><div class="ph"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7cc4ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span>Mobile</span><code>assets/projects/resume-maker-mobile.jpg</code></div><img src="../assets/projects/resume-maker-mobile.jpg" alt="Resume Maker on a phone" loading="lazy" decoding="async" width="390" height="844"></div></div></div></div>
   </div>
@@ -126,7 +129,7 @@
   <div class="cs-block ">
     <div class="cs-side"><div><span class="cs-num">06</span><h2 class="h-rv"><span>What I learned</span></h2></div></div>
     <div class="cs-main rv">
-<ul class="cs-list"><li><span><b>React fundamentals</b>: components, props and state.</span></li><li><span><b>Building complex forms</b> with dynamic, repeatable sections.</span></li><li><span><b>Print and export styling</b> so what you see is what you get.</span></li></ul>
+<ul class="cs-list"><li><span><b>React.js fundamentals</b>: components, props and state.</span></li><li><span><b>Building complex forms</b> with dynamic, repeatable sections.</span></li><li><span><b>Print and export styling</b> so what you see is what you get.</span></li></ul>
     </div>
   </div>
   <div class="cs-block ">
@@ -189,6 +192,6 @@
   <span aria-hidden="true">↑</span>
 </button>
 
-<script src="../js/script.js?v=7"></script>
+<script defer src="../js/script.js?v=9"></script>
 </body>
 </html>
