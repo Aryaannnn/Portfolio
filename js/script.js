@@ -481,6 +481,32 @@ if (finePointer && !reduce) {
     c.addEventListener('pointerleave', () => { c.classList.remove('tilting'); c.style.transform = ''; });
   });
 
+  // 3D hero: the editor, bubbles and colour blobs follow the mouse at different depths
+  const heroBox = $('.hero');
+  if (heroBox) {
+    let hr = null, px = 0, py = 0, praf = 0;
+    const setP = () => { praf = 0; heroBox.style.setProperty('--px', px.toFixed(3)); heroBox.style.setProperty('--py', py.toFixed(3)); };
+    heroBox.addEventListener('pointerenter', () => { hr = heroBox.getBoundingClientRect(); });
+    heroBox.addEventListener('pointermove', e => {
+      if (!hr) hr = heroBox.getBoundingClientRect();
+      px = Math.max(-1, Math.min(1, (e.clientX - hr.left) / hr.width * 2 - 1));
+      py = Math.max(-1, Math.min(1, (e.clientY - hr.top) / hr.height * 2 - 1));
+      if (!praf) praf = requestAnimationFrame(setP);
+    }, { passive: true });
+    heroBox.addEventListener('pointerleave', () => { hr = null; px = 0; py = 0; if (!praf) praf = requestAnimationFrame(setP); });
+    addEventListener('scroll', () => { hr = null; }, { passive: true });
+  }
+
+  // 3D tilt on the small glass cards (stats, skills, education)
+  $$('.st, .sg, .ec').forEach(c => {
+    c.addEventListener('pointermove', e => {
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      c.classList.add('tilting');
+      c.style.transform = `perspective(800px) rotateY(${x * 10}deg) rotateX(${-y * 10}deg) translateY(-4px)`;
+    });
+    c.addEventListener('pointerleave', () => { c.classList.remove('tilting'); c.style.transform = ''; });
+  });
+
   // magnetic buttons
   $$('.mag').forEach(b => {
     let r = null;
@@ -584,6 +610,10 @@ if ('IntersectionObserver' in window) {
 if (finePointer && !reduce && window.chrome && CSS.supports('backdrop-filter', 'blur(1px)')) {
   afterPaint(() => {
     const ns = 'http://www.w3.org/2000/svg';
+    const lensMap = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none">'
+      + '<linearGradient id="r"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#f00"/></linearGradient>'
+      + '<linearGradient id="g" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#0f0"/></linearGradient>'
+      + '<rect width="100" height="100" fill="url(#r)"/><rect width="100" height="100" fill="url(#g)" style="mix-blend-mode:screen"/></svg>';
     const svg = document.createElementNS(ns, 'svg');
     svg.setAttribute('aria-hidden', 'true');
     svg.setAttribute('width', '0'); svg.setAttribute('height', '0');
@@ -591,7 +621,11 @@ if (finePointer && !reduce && window.chrome && CSS.supports('backdrop-filter', '
     svg.innerHTML = '<filter id="lg-refract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">'
       + '<feTurbulence type="fractalNoise" baseFrequency="0.006 0.011" numOctaves="2" seed="11" result="noise"/>'
       + '<feGaussianBlur in="noise" stdDeviation="2.5" result="soft"/>'
-      + '<feDisplacementMap in="SourceGraphic" in2="soft" scale="26" xChannelSelector="R" yChannelSelector="G"/></filter>';
+      + '<feDisplacementMap in="SourceGraphic" in2="soft" scale="26" xChannelSelector="R" yChannelSelector="G"/></filter>'
+      // lens for the glass bubbles: a red (x) / green (y) ramp pulls the backdrop towards the centre, so it looks magnified
+      + '<filter id="lg-lens" x="0" y="0" width="100%" height="100%" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">'
+      + '<feImage x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map" href="data:image/svg+xml,' + encodeURIComponent(lensMap) + '"/>'
+      + '<feDisplacementMap in="SourceGraphic" in2="map" scale="-0.35" xChannelSelector="R" yChannelSelector="G"/></filter>';
     document.body.appendChild(svg);
     document.documentElement.classList.add('lg-refract');
   });
