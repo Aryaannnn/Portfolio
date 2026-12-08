@@ -481,7 +481,7 @@ if (finePointer && !reduce) {
     c.addEventListener('pointerleave', () => { c.classList.remove('tilting'); c.style.transform = ''; });
   });
 
-  // 3D hero: the editor, bubbles and colour blobs follow the mouse at different depths
+  // 3D hero: the editor, badge and colour blobs follow the mouse at different depths
   const heroBox = $('.hero');
   if (heroBox) {
     let hr = null, px = 0, py = 0, praf = 0;
@@ -600,18 +600,80 @@ if (zoomEls.length && !reduce) {
 }
 
 
-/* ---------- 3D liquid glass hero: loaded only after the page has finished loading ---------- */
-if ($('#gl')) {
-  const load3d = () => { const s = document.createElement('script'); s.src = 'js/liquid3d.js?v=4'; s.async = true; document.body.appendChild(s); };
-  // start on the visitor's first move, scroll, tap or key (or after 6 s), so building the 3D scene never competes with loading the page
-  const later = () => {
-    let done = false, timer = 0;
-    const evs = ['pointermove', 'pointerdown', 'wheel', 'scroll', 'touchstart', 'keydown'];
-    const go = () => { if (done) return; done = true; clearTimeout(timer); evs.forEach(e => removeEventListener(e, go, true)); setTimeout(load3d, 0); };
-    evs.forEach(e => addEventListener(e, go, { capture: true, passive: true }));
-    timer = setTimeout(go, 6000);
-  };
-  if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true });
+/* ---------- 3D tech sphere around the code editor ---------- */
+// words on a sphere, projected in 3D: the half behind the editor is drawn on .ts-back, the half in front on .ts-front
+{
+  const back = $('.ts-back'), front = $('.ts-front'), heroEl = $('.hero');
+  if (back && front && heroEl && back.getContext) {
+    const WORDS = ['Python', 'React.js', 'Next.js', 'Node.js', 'JavaScript', 'Java', 'C++', 'C', 'Supabase', 'Razorpay', 'MERN', 'IBM Watson',
+      'REST APIs', 'Git', 'GitHub', 'HTML', 'CSS', 'Meta Ads', 'Meta Pixel', 'LocateOS', 'A/B testing', 'Debugging'];
+    const HOT = new Set(['Python', 'React.js', 'Next.js', 'Node.js', 'Meta Ads']);
+    const pts = WORDS.map((w, i) => { const y = 1 - 2 * (i + .5) / WORDS.length, r = Math.sqrt(1 - y * y), th = i * 2.39996; return { w, x: Math.cos(th) * r, y, z: Math.sin(th) * r, hot: HOT.has(w) }; });
+    const cb = back.getContext('2d'), cf = front.getContext('2d');
+    let W = 0, H = 0, R = 0, mob = false, ry = .6, rx = -.25, vy = .0035, vx = .0012, tvx = 0, tvy = 0, on = false, raf = 0, visible = true, animating = false;
+    const size = () => {
+      const r = back.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2);
+      W = r.width; H = r.height; mob = innerWidth < 900;
+      [back, front].forEach(c => { c.width = Math.round(W * d); c.height = Math.round(H * d); c.getContext('2d').setTransform(d, 0, 0, d, 0, 0); });
+      R = Math.min(W * (mob ? .4 : .43), H * (mob ? .44 : .45));
+    };
+    const draw = () => {
+      cb.clearRect(0, 0, W, H); cf.clearRect(0, 0, W, H);
+      const cx = W / 2, cy = H / 2, list = [];
+      const c = Math.cos(ry), sn = Math.sin(ry), c2 = Math.cos(rx), s2 = Math.sin(rx);
+      for (const p of pts) {
+        let x = p.x * c - p.z * sn, z = p.x * sn + p.z * c, y = p.y;
+        const y2 = y * c2 - z * s2; z = y * s2 + z * c2; y = y2;
+        list.push({ p, x, y, z });
+      }
+      list.sort((a, b) => a.z - b.z);
+      for (const q of list) {
+        const ctx = q.z < 0 ? cb : cf, f = 2.8 / (2.8 - q.z), depth = q.z * .5 + .5;
+        const fs = Math.round((q.p.hot ? (mob ? 15 : 20) : (mob ? 12 : 15)) * f);
+        ctx.font = `${q.p.hot ? 700 : 600} ${fs}px Sora, "Sora Fallback", sans-serif`;
+        ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        const col = q.p.hot ? accRGB : (q.z < 0 ? '124,196,255' : '200,222,245');
+        const a = q.z < 0 ? .22 + .5 * depth : .45 + .55 * depth;
+        if (q.z > .55) { ctx.shadowColor = `rgba(${col},.75)`; ctx.shadowBlur = 14; } else ctx.shadowBlur = 0;
+        ctx.fillStyle = `rgba(${col},${a.toFixed(3)})`;
+        ctx.fillText(q.p.w, cx + q.x * R * f, cy - q.y * R * f);
+      }
+      cf.shadowBlur = 0; cb.shadowBlur = 0;
+    };
+    const loop = () => {
+      raf = requestAnimationFrame(loop);
+      if (on) { vy += (tvy - vy) * .05; vx += (tvx - vx) * .05; } else { vy += (.0035 - vy) * .02; vx += (.0012 - vx) * .02; }
+      ry += vy; rx += vx; draw();
+    };
+    const run = () => {
+      const go = animating && visible && !document.hidden;
+      if (go && !raf) raf = requestAnimationFrame(loop);
+      else if (!go && raf) { cancelAnimationFrame(raf); raf = 0; }
+    };
+    // first, still frame once the page has loaded; the spin starts on the visitor's first move, scroll or tap (or after 4 s)
+    const init = () => {
+      size(); draw();
+      new ResizeObserver(() => { size(); draw(); }).observe(back);
+      new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }).observe(heroEl);
+      document.addEventListener('visibilitychange', run);
+      addEventListener('accentchange', () => { if (!raf) draw(); });
+      if (reduce) return;
+      let started = false, timer = 0;
+      const evs = ['pointermove', 'pointerdown', 'wheel', 'scroll', 'touchstart', 'keydown'];
+      const start = () => { if (started) return; started = true; clearTimeout(timer); evs.forEach(e => removeEventListener(e, start, true)); animating = true; run(); };
+      evs.forEach(e => addEventListener(e, start, { capture: true, passive: true }));
+      timer = setTimeout(start, 4000);
+      if (finePointer) {
+        heroEl.addEventListener('pointermove', e => {
+          const r = heroEl.getBoundingClientRect();
+          tvy = ((e.clientX - r.left) / r.width - .5) * .03; tvx = ((e.clientY - r.top) / r.height - .5) * .02; on = true;
+        }, { passive: true });
+        heroEl.addEventListener('pointerleave', () => { on = false; });
+      }
+    };
+    const later = () => ('requestIdleCallback' in window ? requestIdleCallback(init, { timeout: 2000 }) : setTimeout(init, 600));
+    if (document.readyState === 'complete') later(); else addEventListener('load', later, { once: true });
+  }
 }
 
 /* ---------- pause looping CSS animations while their section is off-screen ---------- */
@@ -625,10 +687,6 @@ if ('IntersectionObserver' in window) {
 if (finePointer && !reduce && window.chrome && CSS.supports('backdrop-filter', 'blur(1px)')) {
   afterPaint(() => {
     const ns = 'http://www.w3.org/2000/svg';
-    const lensMap = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none">'
-      + '<linearGradient id="r"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#f00"/></linearGradient>'
-      + '<linearGradient id="g" x2="0" y2="1"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#0f0"/></linearGradient>'
-      + '<rect width="100" height="100" fill="url(#r)"/><rect width="100" height="100" fill="url(#g)" style="mix-blend-mode:screen"/></svg>';
     const svg = document.createElementNS(ns, 'svg');
     svg.setAttribute('aria-hidden', 'true');
     svg.setAttribute('width', '0'); svg.setAttribute('height', '0');
@@ -636,11 +694,7 @@ if (finePointer && !reduce && window.chrome && CSS.supports('backdrop-filter', '
     svg.innerHTML = '<filter id="lg-refract" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">'
       + '<feTurbulence type="fractalNoise" baseFrequency="0.006 0.011" numOctaves="2" seed="11" result="noise"/>'
       + '<feGaussianBlur in="noise" stdDeviation="2.5" result="soft"/>'
-      + '<feDisplacementMap in="SourceGraphic" in2="soft" scale="26" xChannelSelector="R" yChannelSelector="G"/></filter>'
-      // lens for the glass bubbles: a red (x) / green (y) ramp pulls the backdrop towards the centre, so it looks magnified
-      + '<filter id="lg-lens" x="0" y="0" width="100%" height="100%" primitiveUnits="objectBoundingBox" color-interpolation-filters="sRGB">'
-      + '<feImage x="0" y="0" width="1" height="1" preserveAspectRatio="none" result="map" href="data:image/svg+xml,' + encodeURIComponent(lensMap) + '"/>'
-      + '<feDisplacementMap in="SourceGraphic" in2="map" scale="-0.35" xChannelSelector="R" yChannelSelector="G"/></filter>';
+      + '<feDisplacementMap in="SourceGraphic" in2="soft" scale="26" xChannelSelector="R" yChannelSelector="G"/></filter>';
     document.body.appendChild(svg);
     document.documentElement.classList.add('lg-refract');
   });

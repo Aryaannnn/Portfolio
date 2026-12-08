@@ -910,7 +910,7 @@ nav.s .nv{--lg-tint:rgba(16,18,24,.6)}
   .nv,.btn:not(.p),.g-btn,.burger,.theme-btn,.to-top,.hi,.fb,.theme-pop,.menu,.glass{backdrop-filter:none;-webkit-backdrop-filter:none;--lg-tint:#171a21}
 }
 
-/* ===== v10: liquid scene – colour blobs, glass bubbles and a 3D hero that follows the mouse ===== */
+/* ===== v10: liquid scene – colour blobs and a 3D hero that follows the mouse ===== */
 /* --px / --py (-1…1) are set on .hero by js/script.js while the mouse moves over it */
 .liquid{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none}
 .lq{position:absolute;display:block;aspect-ratio:1;border-radius:50%;will-change:transform;
@@ -922,21 +922,6 @@ nav.s .nv{--lg-tint:rgba(16,18,24,.6)}
 @keyframes lq2{50%{transform:translate3d(-12vw,12vh,0) scale(.9)}100%{transform:translate3d(-4vw,-6vh,0) scale(1.15)}}
 @keyframes lq3{50%{transform:translate3d(-14vw,-10vh,0) scale(1.2)}100%{transform:translate3d(8vw,-4vh,0) scale(1)}}
 
-/* glass bubbles floating around the code editor */
-.bubble{position:absolute;z-index:4;display:block;aspect-ratio:1;border-radius:50%;pointer-events:none;
-  background:radial-gradient(circle at 30% 26%,rgba(255,255,255,.6),rgba(255,255,255,.1) 16%,rgba(255,255,255,0) 34%),
-    radial-gradient(circle at 72% 80%,rgba(var(--acc-rgb),.28),transparent 50%),radial-gradient(circle at 50% 50%,transparent 58%,rgba(124,196,255,.16) 72%,rgba(255,255,255,.22) 100%);
-  border:1px solid rgba(255,255,255,.24);
-  box-shadow:inset 0 2px 5px rgba(255,255,255,.4),inset 0 -12px 26px rgba(124,196,255,.16),0 24px 40px -20px rgba(0,0,0,.8);
-  backdrop-filter:blur(2px) saturate(180%) brightness(1.12);-webkit-backdrop-filter:blur(2px) saturate(180%) brightness(1.12);
-  translate:calc(var(--px,0) * var(--d)) calc(var(--py,0) * var(--d));transition:translate .8s var(--ease);
-  animation:bob 8s ease-in-out infinite}
-.bb1{--d:34px;width:96px;top:-34px;left:-30px}
-.bb2{--d:-26px;width:58px;top:34%;right:-34px;animation-delay:-2.6s;animation-duration:9.5s}
-.bb3{--d:20px;width:34px;bottom:12%;left:-46px;animation-delay:-5s;animation-duration:7s}
-@keyframes bob{50%{transform:translate3d(0,-14px,0) scale(1.04)}}
-/* Chrome/Edge desktops: the bubbles magnify what is behind them like a drop of water */
-.lg-refract .bubble{backdrop-filter:url(#lg-lens) saturate(180%) brightness(1.12);-webkit-backdrop-filter:url(#lg-lens) saturate(180%) brightness(1.12)}
 
 /* the editor, badge and ROAS card turn in 3D towards the mouse */
 .ed-wrap{transform:perspective(1300px) rotateY(calc(var(--px,0) * 7deg)) rotateX(calc(var(--py,0) * -6deg));transition:transform .9s var(--ease)}
@@ -946,22 +931,19 @@ nav.s .nv{--lg-tint:rgba(16,18,24,.6)}
 /* small glass cards tilt in 3D under the mouse (with the existing spotlight as the glare) */
 .st.tilting,.sg.tilting,.ec.tilting{transition:transform .12s linear,box-shadow .4s,border-color .4s,opacity .8s ease,translate .9s var(--ease)}
 
-/* phones and tablets: blobs stay (cheap), bubbles hide so the hero stays clean */
-@media(max-width:900px){.bubble{display:none}.lq{animation:none;will-change:auto}.lq1{width:110vw;left:-50%;top:-10%}.lq2{width:100vw;right:-50%;top:30%}.lq3{display:none}}
-@media(prefers-reduced-motion:reduce){.lq,.bubble{animation:none}}
+/* phones and tablets: blobs stay but stand still */
+@media(max-width:900px){.lq{animation:none;will-change:auto}.lq1{width:110vw;left:-50%;top:-10%}.lq2{width:100vw;right:-50%;top:30%}.lq3{display:none}}
+@media(prefers-reduced-motion:reduce){.lq{animation:none}}
 
-/* ===== v11: real 3D – WebGL liquid glass hero, cards rising in 3D, laptops opening ===== */
-#gl{position:absolute;inset:0;z-index:2;width:100%;height:100%;display:block;pointer-events:none;opacity:0;transition:opacity 1.6s ease}
-.gl-on #gl{opacity:1}
-/* once the 3D scene runs, it replaces the CSS orb and bubbles; the particles step back */
-.gl-on .orb,.gl-on .bubble{display:none}
-.gl-on #net{opacity:.45}
-.gl-on .lq{opacity:.6}
-/* the editor becomes see-through glass so the liquid shows behind it */
-.gl-on .ed{background:rgba(12,14,20,.5);backdrop-filter:blur(18px) saturate(170%);-webkit-backdrop-filter:blur(18px) saturate(170%);
+/* ===== v11: 3D tech sphere around the editor, cards rising in 3D, laptops opening ===== */
+.ts{position:absolute;left:-16%;top:-16%;width:132%;height:132%;pointer-events:none;display:block}
+.ts-back{z-index:0}.ts-front{z-index:5}
+.pic .ed-wrap{z-index:1}
+/* see-through glass editor so the words behind it show through */
+.ed{background:rgba(12,14,20,.62);backdrop-filter:blur(14px) saturate(160%);-webkit-backdrop-filter:blur(14px) saturate(160%);
   border-color:rgba(255,255,255,.14);box-shadow:0 40px 80px -30px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.18)}
-.gl-on .edh{background:rgba(20,22,29,.45)}
-@media(max-width:900px){#gl{opacity:0;z-index:0}.gl-on #gl{opacity:.85}.gl-on .ed{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:rgba(12,14,20,.72)}}
+.edh{background:rgba(20,22,29,.5)}
+@media(max-width:900px){.ts{left:-6%;width:112%;top:-10%;height:120%}.ed{backdrop-filter:none;-webkit-backdrop-filter:none;background:rgba(12,14,20,.82)}}
 
 /* cards rise from a tilted-back position as they scroll in */
 .stats,.sk,.eg,.tl,.prod-grid,.certs,.pg{perspective:1400px}

@@ -42,7 +42,7 @@ if (!/(github\.io|netlify\.app|localhost|127\.0\.0\.1)$/.test(location.hostname)
 <!-- fonts are hosted with the site; the two used above the fold are preloaded -->
 <link rel="preload" href="assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=18">
+<link rel="stylesheet" href="css/style.css?v=19">
 </head>
 <body>
 
@@ -77,11 +77,9 @@ if (!/(github\.io|netlify\.app|localhost|127\.0\.0\.1)$/.test(location.hostname)
 </aside>
 
 <header class="band hero" id="top">
-  <!-- slow liquid colour blobs: the glass nav, pills and bubbles refract them -->
+  <!-- slow liquid colour blobs behind the hero glass -->
   <div class="liquid" aria-hidden="true"><i class="lq lq1"></i><i class="lq lq2"></i><i class="lq lq3"></i></div>
   <canvas id="net" aria-hidden="true"></canvas>
-  <!-- 3D liquid glass scene (js/liquid3d.js, loaded after the page) -->
-  <canvas id="gl" aria-hidden="true"></canvas>
   <div class="wrap hg">
     <div class="hero-copy">
       <div class="hi-row">
@@ -99,7 +97,8 @@ if (!/(github\.io|netlify\.app|localhost|127\.0\.0\.1)$/.test(location.hostname)
     </div>
     <div class="pic" aria-hidden="true">
       <div class="orb"></div>
-      <i class="bubble bb1"></i><i class="bubble bb2"></i><i class="bubble bb3"></i>
+      <!-- 3D tech sphere: words behind the editor are drawn on .ts-back, words in front on .ts-front -->
+      <canvas class="ts ts-back"></canvas>
       <div class="ed-wrap">
         <div class="as-badge"><div class="as-in"><b>AS</b><small>Aryan Shrivastava</small></div></div>
         <div class="ed">
@@ -108,6 +107,7 @@ if (!/(github\.io|netlify\.app|localhost|127\.0\.0\.1)$/.test(location.hostname)
         </div>
         <div class="fb fb2"><span class="fb-ic"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg></span><div><b>13.98x ROAS</b><small>confirmed, Meta Ads</small></div></div>
       </div>
+      <canvas class="ts ts-front"></canvas>
     </div>
   </div>
   <div class="scroll-hint"></div>
@@ -447,6 +447,6 @@ if (!/(github\.io|netlify\.app|localhost|127\.0\.0\.1)$/.test(location.hostname)
 </button>
 
 <script defer src="js/certificates.js?v=10"></script>
-<script defer src="js/script.js?v=20"></script>
+<script defer src="js/script.js?v=21"></script>
 </body>
 </html>
