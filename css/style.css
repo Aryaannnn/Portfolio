@@ -85,6 +85,15 @@ ul,ol{margin:0;padding:0}
 .js .h-rv>span{transform:translateY(110%);transition:transform 1s var(--ease)}
 .js .h-rv.in>span{transform:none}
 
+/* ===== Custom cursor (desktop with a mouse only) ===== */
+.cursor-dot,.cursor-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:400;border-radius:50%;display:none}
+.has-cursor .cursor-dot,.has-cursor .cursor-ring{display:block}
+.has-cursor,.has-cursor *{cursor:none!important}
+.cursor-dot{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--acc)}
+.cursor-ring{width:36px;height:36px;margin:-18px 0 0 -18px;border:1.5px solid rgba(124,196,255,.55);transition:width .3s var(--ease),height .3s var(--ease),margin .3s var(--ease),background .3s,border-color .3s,opacity .3s}
+.cursor-ring.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(124,196,255,.08);border-color:var(--sky)}
+.cursor-hidden .cursor-dot,.cursor-hidden .cursor-ring{opacity:0}
+
 /* ===== Nav, progress bar and cursor glow ===== */
 #bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--acc),var(--sky));z-index:60}
 #glow{position:fixed;width:520px;height:520px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(var(--acc-rgb),.10),transparent 65%);transform:translate(-50%,-50%);z-index:0;left:-600px;top:-600px}
@@ -773,6 +782,14 @@ footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);color:var(--m
 }
 @media(max-width:600px){.title .hi-pre{font-size:22px}.as-badge{width:88px;border-radius:26px}.as-in{border-radius:23px}.as-in b{font-size:34px}.as-in small{display:none}}
 .fb-ic{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:var(--acc);background:rgba(var(--acc-rgb),.12)}
+
+/* cursor: smaller, subtler, hidden over the navbar and menu panel */
+.cursor-dot{width:6px;height:6px;margin:-3px 0 0 -3px}
+.cursor-ring{width:26px;height:26px;margin:-13px 0 0 -13px;border:1px solid rgba(124,196,255,.32)}
+.cursor-ring.big{width:42px;height:42px;margin:-21px 0 0 -21px;background:rgba(124,196,255,.05);border-color:rgba(124,196,255,.55)}
+.in-nav .cursor-dot,.in-nav .cursor-ring{opacity:0}
+.has-cursor nav,.has-cursor nav *,.has-cursor .menu,.has-cursor .menu *{cursor:auto!important}
+.has-cursor nav a,.has-cursor nav button,.has-cursor .menu a,.has-cursor .menu button{cursor:pointer!important}
 
 /* floating buttons: 16px from the edges, never overlapping */
 .to-top{right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom))}

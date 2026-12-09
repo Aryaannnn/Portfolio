@@ -426,12 +426,27 @@ $$('.cp').forEach(b => b.addEventListener('click', async () => {
   setTimeout(() => { b.textContent = 'Copy'; }, 1800);
 }));
 
-/* ---------- mouse-only effects: glow, spotlight, tilt, magnetic buttons ---------- */
+/* ---------- mouse-only effects: cursor, glow, spotlight, tilt, magnetic buttons ---------- */
 if (finePointer && !reduce) {
-  const glow = $('#glow');
+  doc.classList.add('has-cursor');
+  const dot = $('.cursor-dot'), ringEl = $('.cursor-ring'), glow = $('#glow');
+  let mx = -100, my = -100, rx = -100, ry = -100, followRaf = 0;
   addEventListener('pointermove', e => {
-    glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px';
+    mx = e.clientX; my = e.clientY;
+    dot.style.transform = `translate(${mx}px,${my}px)`;
+    glow.style.left = mx + 'px'; glow.style.top = my + 'px';
+    doc.classList.remove('cursor-hidden');
+    doc.classList.toggle('in-nav', !!(e.target.closest && e.target.closest('nav, .menu')));
+    if (!followRaf) followRaf = requestAnimationFrame(follow);
   }, { passive: true });
+  document.addEventListener('pointerleave', () => doc.classList.add('cursor-hidden'));
+  const follow = () => {
+    rx += (mx - rx) * .18; ry += (my - ry) * .18; ringEl.style.transform = `translate(${rx}px,${ry}px)`;
+    followRaf = Math.abs(mx - rx) + Math.abs(my - ry) > .3 ? requestAnimationFrame(follow) : 0;
+  };
+  const hoverSel = 'a, button, .chip, .mag';
+  document.addEventListener('pointerover', e => { if (e.target.closest(hoverSel)) ringEl.classList.add('big'); });
+  document.addEventListener('pointerout', e => { if (e.target.closest(hoverSel) && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest(hoverSel))) ringEl.classList.remove('big'); });
 
   // spotlight that follows the mouse on cards
   $$('.glass, .pin').forEach(c => {
