@@ -35,23 +35,18 @@ if (!/(github\.io|netlify\.app|localhost|127\.0\.0\.1)$/.test(location.hostname)
 {"@context":"https://schema.org","@type":"Person","name":"Aryan Shrivastava","jobTitle":"Support Software Developer","worksFor":{"@type":"Organization","name":"Skytec Global"},"address":{"@type":"PostalAddress","addressLocality":"Mumbai","addressCountry":"IN"},"alumniOf":"Shri Vaishnav Vidyapeeth Vishwavidyalaya","sameAs":["https://www.linkedin.com/in/aryan-shrivastava-a0594029a","https://github.com/Aryaannnn"]}
 </script>
 <script>document.documentElement.classList.add('js')</script>
-<!-- apply the saved accent colour before the page paints -->
-<script>try{var a=localStorage.getItem('accent');if(a&&a!=='coral')document.documentElement.dataset.accent=a}catch(e){}</script>
 
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <!-- fonts are hosted with the site; the two used above the fold are preloaded -->
 <link rel="preload" href="assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css?v=22">
+<link rel="stylesheet" href="css/style.css?v=23">
 </head>
 <body>
 
-<!-- preloader -->
-<div id="loader" aria-hidden="true"><div class="ld"><svg viewBox="0 0 100 100"><rect x="4" y="4" width="92" height="92" rx="26"/></svg><b>AS</b></div></div>
 
 <a class="skip" href="#about">Skip to content</a>
 <div id="bar"></div><div id="glow"></div>
-<div class="cursor-dot" aria-hidden="true"></div><div class="cursor-ring" aria-hidden="true"></div>
 
 <nav id="nav" aria-label="Main"><div class="nv">
   <a class="logo" href="#top"><b>AS</b>Aryan</a>
@@ -233,7 +228,7 @@ if (!/(github\.io|netlify\.app|localhost|127\.0\.0\.1)$/.test(location.hostname)
         <ul class="prod-feats"><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Automatic ticket intake from 811</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Assign tickets to locators</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Track every ticket until it is resolved</span></li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Syncs with the field app locators use on site</span></li></ul>
         <div class="chips"><span class="chip hot">Web Platform</span><span class="chip">Dashboard</span><span class="chip">811 Tickets</span></div>
         <!-- TODO: replace #products in the href below with LOCATEOS_WEB_LINK (the real website link) and add target="_blank" rel="noopener" -->
-        <a class="btn sm p mag" href="#products">View website ↗</a>
+        <a class="btn sm p mag" href="#products" hidden>View website ↗</a>
       </div>
     </article>
   </div>
@@ -246,12 +241,12 @@ if (!/(github\.io|netlify\.app|localhost|127\.0\.0\.1)$/.test(location.hostname)
   <div class="pg">
     <article class="pc rv"><div class="pin">
       <span class="feat">Featured</span>
-      <div class="mock duo"><div class="laptop"><div class="lid"><div class="scr"><div class="ph"><svg viewBox="0 0 400 150" aria-hidden="true"><rect x="120" y="22" width="160" height="106" rx="14" fill="#101218" style="stroke:var(--acc)" stroke-opacity=".5"/><rect x="138" y="40" width="70" height="8" rx="4" fill="#f3efe8" opacity=".8"/><rect x="138" y="56" width="110" height="6" rx="3" fill="#a4a8b3" opacity=".5"/><rect x="138" y="88" width="124" height="26" rx="13" style="fill:var(--acc)"/><text x="200" y="105" text-anchor="middle" font-family="Inter" font-weight="700" font-size="12" fill="#1a0b06">Pay ₹ securely</text><circle cx="70" cy="75" r="26" fill="#7cc4ff" opacity=".18"/><circle cx="330" cy="60" r="18" style="fill:var(--acc)" opacity=".2"/></svg></div><img src="assets/projects/eduvora-1.jpg" alt="EDUVORA on a laptop" loading="lazy" decoding="async" width="1280" height="800"></div></div><div class="base"></div></div><div class="phone"><div class="scr"><div class="ph"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span>Mobile view</span></div><img src="assets/projects/eduvora-mobile.jpg" alt="EDUVORA on a phone" loading="lazy" decoding="async" width="390" height="844"></div></div></div>
+      <div class="mock"><div class="laptop"><div class="lid"><div class="scr"><div class="ph"><svg viewBox="0 0 400 150" aria-hidden="true"><rect x="120" y="22" width="160" height="106" rx="14" fill="#101218" style="stroke:var(--acc)" stroke-opacity=".5"/><rect x="138" y="40" width="70" height="8" rx="4" fill="#f3efe8" opacity=".8"/><rect x="138" y="56" width="110" height="6" rx="3" fill="#a4a8b3" opacity=".5"/><rect x="138" y="88" width="124" height="26" rx="13" style="fill:var(--acc)"/><text x="200" y="105" text-anchor="middle" font-family="Inter" font-weight="700" font-size="12" fill="#1a0b06">Pay ₹ securely</text><circle cx="70" cy="75" r="26" fill="#7cc4ff" opacity=".18"/><circle cx="330" cy="60" r="18" style="fill:var(--acc)" opacity=".2"/></svg></div></div></div><div class="base"></div></div><div class="phone" hidden><div class="scr"><div class="ph"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span>Mobile view</span></div></div></div></div>
       <h3>EDUVORA – Counselling Platform</h3>
       <p>A complete online counselling platform where students sign in with Google, find and book sessions, and pay securely through Razorpay. Built with Next.js, with Supabase for the database and authentication.</p>
       <div class="chips"><span class="chip">Next.js</span><span class="chip">Supabase</span><span class="chip hot">Razorpay</span><span class="chip">Google login</span></div>
       <!-- TODO: fill in the real numbers for EDUVORA (students registered, build time) -->
-      <div class="results"><span class="res-k">Results</span><ul><li><b>__</b> students registered</li><li><b>Razorpay</b> payments live</li><li>Built in <b>__</b> weeks</li></ul></div>
+      <div class="results" hidden><span class="res-k">Results</span><ul><li><b>__</b> students registered</li><li><b>Razorpay</b> payments live</li><li>Built in <b>__</b> weeks</li></ul></div>
       <div class="pc-links">
         <a class="btn sm p mag" href="projects/eduvora.html">View case study →</a>
         <a class="btn sm mag" href="https://eduvora-counselling.vercel.app" target="_blank" rel="noopener">Live demo ↗</a>
@@ -259,21 +254,21 @@ if (!/(github\.io|netlify\.app|localhost|127\.0\.0\.1)$/.test(location.hostname)
       </div>
     </div></article>
     <article class="pc rv"><div class="pin">
-      <div class="mock"><div class="laptop"><div class="lid"><div class="scr"><div class="ph"><svg viewBox="0 0 400 150" aria-hidden="true"><circle cx="170" cy="62" r="30" fill="#ffc35a"><animate attributeName="r" values="28;32;28" dur="4s" repeatCount="indefinite"/></circle><g fill="#dfe8f5"><ellipse cx="210" cy="86" rx="52" ry="22"/><ellipse cx="180" cy="92" rx="34" ry="16"/><ellipse cx="240" cy="78" rx="28" ry="20"/></g><g stroke="#7cc4ff" stroke-width="3" stroke-linecap="round"><line x1="190" y1="118" x2="184" y2="132"/><line x1="214" y1="118" x2="208" y2="132"/><line x1="238" y1="118" x2="232" y2="132"/></g><text x="300" y="70" font-family="Sora" font-weight="700" font-size="30" fill="#f3efe8">28°</text></svg></div><img src="assets/projects/weather-1.jpg" alt="Weather Forecasting App on a laptop" loading="lazy" decoding="async" width="1280" height="800"></div></div><div class="base"></div></div></div>
+      <div class="mock"><div class="laptop"><div class="lid"><div class="scr"><div class="ph"><svg viewBox="0 0 400 150" aria-hidden="true"><circle cx="170" cy="62" r="30" fill="#ffc35a"><animate attributeName="r" values="28;32;28" dur="4s" repeatCount="indefinite"/></circle><g fill="#dfe8f5"><ellipse cx="210" cy="86" rx="52" ry="22"/><ellipse cx="180" cy="92" rx="34" ry="16"/><ellipse cx="240" cy="78" rx="28" ry="20"/></g><g stroke="#7cc4ff" stroke-width="3" stroke-linecap="round"><line x1="190" y1="118" x2="184" y2="132"/><line x1="214" y1="118" x2="208" y2="132"/><line x1="238" y1="118" x2="232" y2="132"/></g><text x="300" y="70" font-family="Sora" font-weight="700" font-size="30" fill="#f3efe8">28°</text></svg></div></div></div><div class="base"></div></div></div>
       <h3>Weather Forecasting App</h3>
       <p>Search any city and get current conditions and an upcoming forecast, with a clean, easy-to-read interface.</p>
       <div class="chips"><span class="chip">JavaScript</span><span class="chip">Weather API</span><span class="chip">HTML and CSS</span></div>
       <!-- TODO: fill in real results for the weather app -->
-      <div class="results"><span class="res-k">Results</span><ul><li><b>__</b> cities searched</li><li>Loads in <b>__</b> s</li><li>Built in <b>__</b> weeks</li></ul></div>
+      <div class="results" hidden><span class="res-k">Results</span><ul><li><b>__</b> cities searched</li><li>Loads in <b>__</b> s</li><li>Built in <b>__</b> weeks</li></ul></div>
       <div class="pc-links"><a class="btn sm p mag" href="projects/weather.html">View case study →</a><a class="pl" href="https://github.com/Aryaannnn" target="_blank" rel="noopener">GitHub →</a></div>
     </div></article>
     <article class="pc rv"><div class="pin">
-      <div class="mock"><div class="laptop"><div class="lid"><div class="scr"><div class="ph"><svg viewBox="0 0 400 150" aria-hidden="true"><rect x="140" y="14" width="120" height="124" rx="10" fill="#f3efe8"/><circle cx="166" cy="40" r="12" style="fill:var(--acc)"/><rect x="184" y="34" width="60" height="7" rx="3" fill="#13151b"/><rect x="184" y="45" width="40" height="5" rx="2" fill="#a4a8b3"/><g fill="#c9ccd3"><rect x="156" y="66" width="88" height="5" rx="2"/><rect x="156" y="78" width="70" height="5" rx="2"/><rect x="156" y="96" width="88" height="5" rx="2"/><rect x="156" y="108" width="60" height="5" rx="2"/></g><rect x="156" y="120" width="40" height="6" rx="3" fill="#7cc4ff"/></svg></div><img src="assets/projects/resume-maker-1.jpg" alt="Resume Maker on a laptop" loading="lazy" decoding="async" width="1280" height="800"></div></div><div class="base"></div></div></div>
+      <div class="mock"><div class="laptop"><div class="lid"><div class="scr"><div class="ph"><svg viewBox="0 0 400 150" aria-hidden="true"><rect x="140" y="14" width="120" height="124" rx="10" fill="#f3efe8"/><circle cx="166" cy="40" r="12" style="fill:var(--acc)"/><rect x="184" y="34" width="60" height="7" rx="3" fill="#13151b"/><rect x="184" y="45" width="40" height="5" rx="2" fill="#a4a8b3"/><g fill="#c9ccd3"><rect x="156" y="66" width="88" height="5" rx="2"/><rect x="156" y="78" width="70" height="5" rx="2"/><rect x="156" y="96" width="88" height="5" rx="2"/><rect x="156" y="108" width="60" height="5" rx="2"/></g><rect x="156" y="120" width="40" height="6" rx="3" fill="#7cc4ff"/></svg></div></div></div><div class="base"></div></div></div>
       <h3>Resume Maker</h3>
       <p>Fill in your details and instantly generate a clean, professional resume, ready to download and send to employers.</p>
       <div class="chips"><span class="chip">React.js</span><span class="chip">JavaScript</span><span class="chip">CSS</span></div>
       <!-- TODO: fill in real results for the resume maker -->
-      <div class="results"><span class="res-k">Results</span><ul><li><b>__</b> resumes created</li><li><b>__</b> users</li><li>Built in <b>__</b> weeks</li></ul></div>
+      <div class="results" hidden><span class="res-k">Results</span><ul><li><b>__</b> resumes created</li><li><b>__</b> users</li><li>Built in <b>__</b> weeks</li></ul></div>
       <div class="pc-links"><a class="btn sm p mag" href="projects/resume-maker.html">View case study →</a><a class="pl" href="https://github.com/Aryaannnn" target="_blank" rel="noopener">GitHub →</a></div>
     </div></article>
     <article class="pc rv"><div class="pin">
@@ -442,6 +437,6 @@ if (!/(github\.io|netlify\.app|localhost|127\.0\.0\.1)$/.test(location.hostname)
 </button>
 
 <script defer src="js/certificates.js?v=10"></script>
-<script defer src="js/script.js?v=22"></script>
+<script defer src="js/script.js?v=23"></script>
 </body>
 </html>

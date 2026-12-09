@@ -26,11 +26,8 @@
   --ease:cubic-bezier(.2,.7,.2,1);
   --nav-h:70px;
 }
-/* Accent themes – set by the palette button (data-accent on <html>) */
-html[data-accent="sky"]{--acc:#6cbcff;--acc-rgb:108,188,255;--acc2:#a3d5ff;--acc3:#c9e6ff;--acc-l:#86c8ff;--acc-d:#4aa6f0;--sky:#b69cff}
-html[data-accent="green"]{--acc:#3ddc97;--acc-rgb:61,220,151;--acc2:#7eeab8;--acc3:#b2f2d4;--acc-l:#5be3a7;--acc-d:#22c47f}
-html[data-accent="purple"]{--acc:#b18cff;--acc-rgb:177,140,255;--acc2:#c9adff;--acc3:#ddc9ff;--acc-l:#bf9fff;--acc-d:#9a6cff}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 12px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,"Inter Fallback",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3{font-family:Sora,"Sora Fallback",sans-serif;line-height:1.08;margin:0;text-wrap:balance}
@@ -87,27 +84,6 @@ ul,ol{margin:0;padding:0}
 .h-rv>span{display:inline-block}
 .js .h-rv>span{transform:translateY(110%);transition:transform 1s var(--ease)}
 .js .h-rv.in>span{transform:none}
-
-/* ===== Preloader ===== */
-#loader{position:fixed;inset:0;z-index:500;display:grid;place-items:center;background:var(--bg);transition:opacity .45s ease,visibility .45s;animation:ldSafety .01s 2.2s forwards}
-#loader.done{opacity:0;visibility:hidden}
-.ld{position:relative;width:88px;height:88px;display:grid;place-items:center;animation:ldPop .5s var(--ease) both}
-.ld svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.ld rect{fill:none;stroke:var(--acc);stroke-width:3;stroke-dasharray:340;stroke-dashoffset:340;animation:ldDraw .75s var(--ease) .1s forwards}
-.ld b{font:800 30px Sora,"Sora Fallback",sans-serif;color:var(--acc);letter-spacing:.02em}
-@keyframes ldPop{from{opacity:0;transform:scale(.8)}}
-@keyframes ldDraw{to{stroke-dashoffset:0}}
-@keyframes ldSafety{to{opacity:0;visibility:hidden}}
-.no-js #loader{display:none}
-
-/* ===== Custom cursor (desktop with a mouse only) ===== */
-.cursor-dot,.cursor-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:400;border-radius:50%;display:none}
-.has-cursor .cursor-dot,.has-cursor .cursor-ring{display:block}
-.has-cursor,.has-cursor *{cursor:none!important}
-.cursor-dot{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--acc)}
-.cursor-ring{width:36px;height:36px;margin:-18px 0 0 -18px;border:1.5px solid rgba(124,196,255,.55);transition:width .3s var(--ease),height .3s var(--ease),margin .3s var(--ease),background .3s,border-color .3s,opacity .3s}
-.cursor-ring.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(124,196,255,.08);border-color:var(--sky)}
-.cursor-hidden .cursor-dot,.cursor-hidden .cursor-ring{opacity:0}
 
 /* ===== Nav, progress bar and cursor glow ===== */
 #bar{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--acc),var(--sky));z-index:60}
@@ -429,7 +405,6 @@ footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);color:var(--m
   .js .rv{opacity:1;translate:none}
   .js .h-rv>span,.title .ch{opacity:1;transform:none}
   .fn-bar,.rt i{transform:none}
-  #loader{display:none}
   .mq-track{width:auto}
   .mq-list{flex-wrap:wrap;justify-content:center;row-gap:8px}
   .mq-list[aria-hidden]{display:none}
@@ -688,21 +663,8 @@ footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);color:var(--m
 /* ===== Case-study hero with devices ===== */
 .cs-hg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
 .cs-devices .mock{width:min(100%,520px);margin-inline:auto}
+.cs-hg:has(> .cs-devices[hidden]){grid-template-columns:minmax(0,1fr)}
 @media(max-width:1000px){.cs-hg{grid-template-columns:minmax(0,1fr)}.cs-devices{order:2;margin-top:8px}}
-
-/* ===== Accent colour picker ===== */
-.theme{position:fixed;left:max(18px,env(safe-area-inset-left));bottom:22px;z-index:70}
-.theme-btn{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(23,26,33,.88);color:var(--acc);cursor:pointer;
-  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 12px 30px -14px rgba(0,0,0,.9);transition:border-color .2s,transform .3s var(--ease)}
-.theme-btn:hover{border-color:var(--acc);transform:rotate(-12deg)}
-.theme-pop{position:absolute;left:0;bottom:60px;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:999px;background:rgba(17,19,24,.96);border:1px solid var(--line);box-shadow:0 20px 40px -18px rgba(0,0,0,.95)}
-.theme-pop[hidden]{display:none}
-.theme-pop span{font:600 11px "JetBrains Mono",monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin-right:2px;white-space:nowrap}
-.sw{width:30px;height:30px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.15);background:var(--c);cursor:pointer;transition:transform .2s}
-.sw:hover{transform:scale(1.12)}
-.sw[aria-checked="true"]{border-color:var(--ink);box-shadow:0 0 0 3px rgba(255,255,255,.12)}
-.sw:focus-visible,.theme-btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-@media(max-width:600px){.theme{left:14px;bottom:14px}.theme-btn{width:46px;height:46px}.theme-pop{bottom:56px}}
 
 @media (prefers-reduced-motion:reduce){
   .hire{animation:none}
@@ -812,20 +774,10 @@ footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);color:var(--m
 @media(max-width:600px){.title .hi-pre{font-size:22px}.as-badge{width:88px;border-radius:26px}.as-in{border-radius:23px}.as-in b{font-size:34px}.as-in small{display:none}}
 .fb-ic{display:grid;place-items:center;width:34px;height:34px;border-radius:10px;color:var(--acc);background:rgba(var(--acc-rgb),.12)}
 
-/* cursor: smaller, subtler, hidden over the navbar and menu panel */
-.cursor-dot{width:6px;height:6px;margin:-3px 0 0 -3px}
-.cursor-ring{width:26px;height:26px;margin:-13px 0 0 -13px;border:1px solid rgba(124,196,255,.32)}
-.cursor-ring.big{width:42px;height:42px;margin:-21px 0 0 -21px;background:rgba(124,196,255,.05);border-color:rgba(124,196,255,.55)}
-.in-nav .cursor-dot,.in-nav .cursor-ring{opacity:0}
-.has-cursor nav,.has-cursor nav *,.has-cursor .menu,.has-cursor .menu *{cursor:auto!important}
-.has-cursor nav a,.has-cursor nav button,.has-cursor .menu a,.has-cursor .menu button{cursor:pointer!important}
-
 /* floating buttons: 16px from the edges, never overlapping */
-.theme{left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom))}
 .to-top{right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom))}
 .wa-fab{right:max(16px,env(safe-area-inset-right));bottom:calc(max(16px,env(safe-area-inset-bottom)) + 66px)}
 @media(max-width:600px){
-  .theme{left:16px;bottom:16px}.theme-btn{width:46px;height:46px}.theme-pop{bottom:58px}
   .to-top{right:16px;bottom:16px}
   .wa-fab{right:14px;bottom:74px}
 }
@@ -835,7 +787,7 @@ footer{border-top:1px solid var(--line);padding:28px max(5vw,16px);color:var(--m
 /* first screen of the case studies: slide in at full opacity so it counts as painted straight away (faster LCP) */
 .js .cs-hero .rv{opacity:1}
 /* phones and tablets: skip the costly blur behind cards (the dark background makes it nearly invisible there) */
-@media(max-width:900px){.glass,.fb,.hi,.btn,.ed,.theme-btn{backdrop-filter:none;-webkit-backdrop-filter:none}}
+@media(max-width:900px){.glass,.fb,.hi,.btn,.ed{backdrop-filter:none;-webkit-backdrop-filter:none}}
 /* sections below the first screen are only laid out and painted when they come near the viewport (faster first paint) */
 main > section.band,body > section.band{content-visibility:auto;contain-intrinsic-size:auto 900px}
 /* phones: one status pill per line, never wrapping, so the hero doesn't jump when the web font arrives */

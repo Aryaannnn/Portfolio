@@ -30,18 +30,16 @@
 // only load Vercel Analytics on Vercel; on GitHub Pages / Netlify / localhost the file does not exist (404)
 if (!/(github\.io|netlify\.app|localhost|127\.0\.0\.1)$/.test(location.hostname) && location.protocol !== 'file:') { var vs = document.createElement('script'); vs.defer = true; vs.src = '/_vercel/insights/script.js'; document.head.appendChild(vs); }</script>
 <script>document.documentElement.classList.add('js')</script>
-<script>try{var a=localStorage.getItem('accent');if(a&&a!=='coral')document.documentElement.dataset.accent=a}catch(e){}</script>
 
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <!-- fonts are hosted with the site; the two used above the fold are preloaded -->
 <link rel="preload" href="../assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/style.css?v=22">
+<link rel="stylesheet" href="../css/style.css?v=23">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div id="bar"></div><div id="glow"></div>
-<div class="cursor-dot" aria-hidden="true"></div><div class="cursor-ring" aria-hidden="true"></div>
 
 <nav id="nav" aria-label="Main"><div class="nv">
   <a class="logo" href="../index.html"><b>AS</b>Aryan</a>
@@ -75,7 +73,7 @@ if (!/(github\.io|netlify\.app|localhost|127\.0\.0\.1)$/.test(location.hostname)
     <p class="cs-sum">Fill in your details and instantly generate a clean, professional resume, ready to download and send to employers.</p>
     <div class="chips"><span class="chip">React.js</span><span class="chip">JavaScript</span><span class="chip">CSS</span></div>
         <!-- TODO: fill in real results for the resume maker -->
-    <div class="results"><span class="res-k">Results</span><ul><li><b>__</b> resumes created</li><li><b>__</b> users</li><li>Built in <b>__</b> weeks</li></ul></div>
+    <div class="results" hidden><span class="res-k">Results</span><ul><li><b>__</b> resumes created</li><li><b>__</b> users</li><li>Built in <b>__</b> weeks</li></ul></div>
     <div class="cs-cta">
       <!-- TODO: add your live demo link, then remove the comment markers around the button below -->
       <!-- <a class="btn p mag" href="https://YOUR-RESUME-MAKER-LINK" target="_blank" rel="noopener">Live demo ↗</a> -->
@@ -84,7 +82,7 @@ if (!/(github\.io|netlify\.app|localhost|127\.0\.0\.1)$/.test(location.hostname)
     </div>
     <div class="mk-meta"><span><small>Role</small><b>Solo developer</b></span><span><small>Type</small><b>React.js website</b></span></div>
    </div>
-   <div class="cs-devices"><div class="mock duo"><div class="laptop"><div class="lid"><div class="scr"><div class="ph"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7cc4ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg><span>Desktop screenshot</span><code>assets/projects/resume-maker-1.jpg</code></div><img src="../assets/projects/resume-maker-1.jpg" alt="Resume Maker on a laptop" loading="lazy" decoding="async" width="1280" height="800"></div></div><div class="base"></div></div><div class="phone"><div class="scr"><div class="ph"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7cc4ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span>Mobile</span><code>assets/projects/resume-maker-mobile.jpg</code></div><img src="../assets/projects/resume-maker-mobile.jpg" alt="Resume Maker on a phone" loading="lazy" decoding="async" width="390" height="844"></div></div></div></div>
+   <div class="cs-devices" hidden><div class="mock duo"><div class="laptop"><div class="lid"><div class="scr"><div class="ph"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7cc4ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg><span>Desktop screenshot</span><code>assets/projects/resume-maker-1.jpg</code></div></div></div><div class="base"></div></div><div class="phone"><div class="scr"><div class="ph"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7cc4ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span>Mobile</span><code>assets/projects/resume-maker-mobile.jpg</code></div></div></div></div></div>
   </div>
 </header>
 
@@ -130,7 +128,7 @@ if (!/(github\.io|netlify\.app|localhost|127\.0\.0\.1)$/.test(location.hostname)
 <ul class="cs-list"><li><span><b>React.js fundamentals</b>: components, props and state.</span></li><li><span><b>Building complex forms</b> with dynamic, repeatable sections.</span></li><li><span><b>Print and export styling</b> so what you see is what you get.</span></li></ul>
     </div>
   </div>
-  <div class="cs-block ">
+  <div class="cs-block " hidden>
     <div class="cs-side"><div><span class="cs-num">07</span><h2 class="h-rv"><span>Screenshots</span></h2></div></div>
     <div class="cs-main rv">
       <!-- Screenshots: save them as assets/projects/resume-maker-1.jpg, assets/projects/resume-maker-2.jpg, assets/projects/resume-maker-3.jpg, assets/projects/resume-maker-4.jpg (16:10 works best). Missing files show a placeholder. -->
@@ -141,28 +139,28 @@ if (!/(github\.io|netlify\.app|localhost|127\.0\.0\.1)$/.test(location.hostname)
         <figure class="shot">
           <div class="frame">
             <div class="ph"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7cc4ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-8 8"/></svg><span>Screenshot coming soon</span><code>assets/projects/resume-maker-1.jpg</code></div>
-            <button class="zoom" type="button" aria-label="Enlarge screenshot: Form and live preview"><img src="../assets/projects/resume-maker-1.jpg" alt="Form and live preview" loading="lazy" decoding="async" width="1280" height="800"></button>
+            <button class="zoom" type="button" aria-label="Enlarge screenshot: Form and live preview"></button>
           </div>
           <figcaption>Form and live preview</figcaption>
         </figure>
         <figure class="shot">
           <div class="frame">
             <div class="ph"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7cc4ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-8 8"/></svg><span>Screenshot coming soon</span><code>assets/projects/resume-maker-2.jpg</code></div>
-            <button class="zoom" type="button" aria-label="Enlarge screenshot: Adding experience and projects"><img src="../assets/projects/resume-maker-2.jpg" alt="Adding experience and projects" loading="lazy" decoding="async" width="1280" height="800"></button>
+            <button class="zoom" type="button" aria-label="Enlarge screenshot: Adding experience and projects"></button>
           </div>
           <figcaption>Adding experience and projects</figcaption>
         </figure>
         <figure class="shot">
           <div class="frame">
             <div class="ph"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7cc4ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-8 8"/></svg><span>Screenshot coming soon</span><code>assets/projects/resume-maker-3.jpg</code></div>
-            <button class="zoom" type="button" aria-label="Enlarge screenshot: Finished resume"><img src="../assets/projects/resume-maker-3.jpg" alt="Finished resume" loading="lazy" decoding="async" width="1280" height="800"></button>
+            <button class="zoom" type="button" aria-label="Enlarge screenshot: Finished resume"></button>
           </div>
           <figcaption>Finished resume</figcaption>
         </figure>
         <figure class="shot">
           <div class="frame">
             <div class="ph"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7cc4ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-8 8"/></svg><span>Screenshot coming soon</span><code>assets/projects/resume-maker-4.jpg</code></div>
-            <button class="zoom" type="button" aria-label="Enlarge screenshot: Mobile view"><img src="../assets/projects/resume-maker-4.jpg" alt="Mobile view" loading="lazy" decoding="async" width="1280" height="800"></button>
+            <button class="zoom" type="button" aria-label="Enlarge screenshot: Mobile view"></button>
           </div>
           <figcaption>Mobile view</figcaption>
         </figure>
@@ -190,6 +188,6 @@ if (!/(github\.io|netlify\.app|localhost|127\.0\.0\.1)$/.test(location.hostname)
   <span aria-hidden="true">↑</span>
 </button>
 
-<script defer src="../js/script.js?v=22"></script>
+<script defer src="../js/script.js?v=23"></script>
 </body>
 </html>

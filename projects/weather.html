@@ -30,18 +30,16 @@
 // only load Vercel Analytics on Vercel; on GitHub Pages / Netlify / localhost the file does not exist (404)
 if (!/(github\.io|netlify\.app|localhost|127\.0\.0\.1)$/.test(location.hostname) && location.protocol !== 'file:') { var vs = document.createElement('script'); vs.defer = true; vs.src = '/_vercel/insights/script.js'; document.head.appendChild(vs); }</script>
 <script>document.documentElement.classList.add('js')</script>
-<script>try{var a=localStorage.getItem('accent');if(a&&a!=='coral')document.documentElement.dataset.accent=a}catch(e){}</script>
 
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <!-- fonts are hosted with the site; the two used above the fold are preloaded -->
 <link rel="preload" href="../assets/fonts/sora-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../css/style.css?v=22">
+<link rel="stylesheet" href="../css/style.css?v=23">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div id="bar"></div><div id="glow"></div>
-<div class="cursor-dot" aria-hidden="true"></div><div class="cursor-ring" aria-hidden="true"></div>
 
 <nav id="nav" aria-label="Main"><div class="nv">
   <a class="logo" href="../index.html"><b>AS</b>Aryan</a>
@@ -75,7 +73,7 @@ if (!/(github\.io|netlify\.app|localhost|127\.0\.0\.1)$/.test(location.hostname)
     <p class="cs-sum">Search any city and instantly see current conditions and the upcoming forecast, in a clean, easy-to-read interface.</p>
     <div class="chips"><span class="chip">JavaScript</span><span class="chip">Weather API</span><span class="chip">HTML and CSS</span></div>
         <!-- TODO: fill in real results for the weather app -->
-    <div class="results"><span class="res-k">Results</span><ul><li><b>__</b> cities searched</li><li>Loads in <b>__</b> s</li><li>Built in <b>__</b> weeks</li></ul></div>
+    <div class="results" hidden><span class="res-k">Results</span><ul><li><b>__</b> cities searched</li><li>Loads in <b>__</b> s</li><li>Built in <b>__</b> weeks</li></ul></div>
     <div class="cs-cta">
       <!-- TODO: add your live demo link, then remove the comment markers around the button below -->
       <!-- <a class="btn p mag" href="https://YOUR-WEATHER-APP-LINK" target="_blank" rel="noopener">Live demo ↗</a> -->
@@ -84,7 +82,7 @@ if (!/(github\.io|netlify\.app|localhost|127\.0\.0\.1)$/.test(location.hostname)
     </div>
     <div class="mk-meta"><span><small>Role</small><b>Solo developer</b></span><span><small>Type</small><b>Front-end website</b></span></div>
    </div>
-   <div class="cs-devices"><div class="mock duo"><div class="laptop"><div class="lid"><div class="scr"><div class="ph"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7cc4ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg><span>Desktop screenshot</span><code>assets/projects/weather-1.jpg</code></div><img src="../assets/projects/weather-1.jpg" alt="Weather Forecasting App on a laptop" loading="lazy" decoding="async" width="1280" height="800"></div></div><div class="base"></div></div><div class="phone"><div class="scr"><div class="ph"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7cc4ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span>Mobile</span><code>assets/projects/weather-mobile.jpg</code></div><img src="../assets/projects/weather-mobile.jpg" alt="Weather Forecasting App on a phone" loading="lazy" decoding="async" width="390" height="844"></div></div></div></div>
+   <div class="cs-devices" hidden><div class="mock duo"><div class="laptop"><div class="lid"><div class="scr"><div class="ph"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7cc4ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg><span>Desktop screenshot</span><code>assets/projects/weather-1.jpg</code></div></div></div><div class="base"></div></div><div class="phone"><div class="scr"><div class="ph"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#7cc4ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg><span>Mobile</span><code>assets/projects/weather-mobile.jpg</code></div></div></div></div></div>
   </div>
 </header>
 
@@ -115,7 +113,7 @@ if (!/(github\.io|netlify\.app|localhost|127\.0\.0\.1)$/.test(location.hostname)
   <div class="cs-block ">
     <div class="cs-side"><div><span class="cs-num">04</span><h2 class="h-rv"><span>Tech stack</span></h2></div></div>
     <div class="cs-main rv">
-<div class="tech"><div><b>JavaScript</b><span>Fetching data with async/await and updating the page</span></div><div><b>Weather API</b><span>Live weather and forecast data (TODO: name the API)</span></div><div><b>HTML and CSS</b><span>Layout, responsive design and styling</span></div></div>
+<div class="tech"><div><b>JavaScript</b><span>Fetching data with async/await and updating the page</span></div><div><b>Weather API</b><span>Live weather and forecast data</span></div><div><b>HTML and CSS</b><span>Layout, responsive design and styling</span></div></div>
     </div>
   </div>
   <div class="cs-block ">
@@ -131,7 +129,7 @@ if (!/(github\.io|netlify\.app|localhost|127\.0\.0\.1)$/.test(location.hostname)
 <ul class="cs-list"><li><span><b>Working with REST APIs</b>: requests, JSON and error handling.</span></li><li><span><b>async/await</b> and how to keep the interface responsive while data loads.</span></li><li><span><b>DOM updates</b> and building a clean, responsive layout without a framework.</span></li></ul>
     </div>
   </div>
-  <div class="cs-block ">
+  <div class="cs-block " hidden>
     <div class="cs-side"><div><span class="cs-num">07</span><h2 class="h-rv"><span>Screenshots</span></h2></div></div>
     <div class="cs-main rv">
       <!-- Screenshots: save them as assets/projects/weather-1.jpg, assets/projects/weather-2.jpg, assets/projects/weather-3.jpg, assets/projects/weather-4.jpg (16:10 works best). Missing files show a placeholder. -->
@@ -142,28 +140,28 @@ if (!/(github\.io|netlify\.app|localhost|127\.0\.0\.1)$/.test(location.hostname)
         <figure class="shot">
           <div class="frame">
             <div class="ph"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7cc4ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-8 8"/></svg><span>Screenshot coming soon</span><code>assets/projects/weather-1.jpg</code></div>
-            <button class="zoom" type="button" aria-label="Enlarge screenshot: Search screen"><img src="../assets/projects/weather-1.jpg" alt="Search screen" loading="lazy" decoding="async" width="1280" height="800"></button>
+            <button class="zoom" type="button" aria-label="Enlarge screenshot: Search screen"></button>
           </div>
           <figcaption>Search screen</figcaption>
         </figure>
         <figure class="shot">
           <div class="frame">
             <div class="ph"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7cc4ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-8 8"/></svg><span>Screenshot coming soon</span><code>assets/projects/weather-2.jpg</code></div>
-            <button class="zoom" type="button" aria-label="Enlarge screenshot: Current conditions"><img src="../assets/projects/weather-2.jpg" alt="Current conditions" loading="lazy" decoding="async" width="1280" height="800"></button>
+            <button class="zoom" type="button" aria-label="Enlarge screenshot: Current conditions"></button>
           </div>
           <figcaption>Current conditions</figcaption>
         </figure>
         <figure class="shot">
           <div class="frame">
             <div class="ph"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7cc4ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-8 8"/></svg><span>Screenshot coming soon</span><code>assets/projects/weather-3.jpg</code></div>
-            <button class="zoom" type="button" aria-label="Enlarge screenshot: Upcoming forecast"><img src="../assets/projects/weather-3.jpg" alt="Upcoming forecast" loading="lazy" decoding="async" width="1280" height="800"></button>
+            <button class="zoom" type="button" aria-label="Enlarge screenshot: Upcoming forecast"></button>
           </div>
           <figcaption>Upcoming forecast</figcaption>
         </figure>
         <figure class="shot">
           <div class="frame">
             <div class="ph"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#7cc4ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-8 8"/></svg><span>Screenshot coming soon</span><code>assets/projects/weather-4.jpg</code></div>
-            <button class="zoom" type="button" aria-label="Enlarge screenshot: Mobile view"><img src="../assets/projects/weather-4.jpg" alt="Mobile view" loading="lazy" decoding="async" width="1280" height="800"></button>
+            <button class="zoom" type="button" aria-label="Enlarge screenshot: Mobile view"></button>
           </div>
           <figcaption>Mobile view</figcaption>
         </figure>
@@ -191,6 +189,6 @@ if (!/(github\.io|netlify\.app|localhost|127\.0\.0\.1)$/.test(location.hostname)
   <span aria-hidden="true">↑</span>
 </button>
 
-<script defer src="../js/script.js?v=22"></script>
+<script defer src="../js/script.js?v=23"></script>
 </body>
 </html>

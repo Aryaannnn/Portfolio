@@ -3,31 +3,14 @@
 const doc = document.documentElement;
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
-let accRGB = '255,107,74'; // current accent as "r,g,b" (updated by the colour picker)
-const readAccent = () => { accRGB = getComputedStyle(doc).getPropertyValue('--acc-rgb').trim() || accRGB; };
-readAccent();
-addEventListener('accentchange', readAccent);
+const accRGB = '255,107,74'; // accent colour as "r,g,b"
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 // run after the browser has painted, so start-up code never forces an early full-page layout
 const afterPaint = fn => requestAnimationFrame(() => setTimeout(fn, 0));
 
-/* ---------- preloader (always gone in under 1 second) ---------- */
-const loader = $('#loader');
-const start = performance.now();
-let ready = false;
-const hideLoader = () => {
-  if (ready) return; ready = true;
-  loader && loader.classList.add('done');
-  doc.classList.add('ready');
-  setTimeout(() => loader && loader.remove(), 600);
-};
-if (reduce) hideLoader();
-else {
-  const done = () => setTimeout(hideLoader, Math.max(0, 450 - (performance.now() - start)));
-  if (document.readyState === 'complete') done(); else addEventListener('load', done, { once: true });
-  setTimeout(hideLoader, 850); // hard cap: never wait on slow fonts or images
-}
+/* ---------- start the hero title animation straight away ---------- */
+doc.classList.add('ready');
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 
@@ -443,27 +426,12 @@ $$('.cp').forEach(b => b.addEventListener('click', async () => {
   setTimeout(() => { b.textContent = 'Copy'; }, 1800);
 }));
 
-/* ---------- mouse-only effects: cursor, glow, spotlight, tilt, magnetic buttons ---------- */
+/* ---------- mouse-only effects: glow, spotlight, tilt, magnetic buttons ---------- */
 if (finePointer && !reduce) {
-  doc.classList.add('has-cursor');
-  const dot = $('.cursor-dot'), ringEl = $('.cursor-ring'), glow = $('#glow');
-  let mx = -100, my = -100, rx = -100, ry = -100, followRaf = 0;
+  const glow = $('#glow');
   addEventListener('pointermove', e => {
-    mx = e.clientX; my = e.clientY;
-    dot.style.transform = `translate(${mx}px,${my}px)`;
-    glow.style.left = mx + 'px'; glow.style.top = my + 'px';
-    doc.classList.remove('cursor-hidden');
-    doc.classList.toggle('in-nav', !!(e.target.closest && e.target.closest('nav, .menu')));
-    if (!followRaf) followRaf = requestAnimationFrame(follow);
+    glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px';
   }, { passive: true });
-  document.addEventListener('pointerleave', () => doc.classList.add('cursor-hidden'));
-  const follow = () => {
-    rx += (mx - rx) * .18; ry += (my - ry) * .18; ringEl.style.transform = `translate(${rx}px,${ry}px)`;
-    followRaf = Math.abs(mx - rx) + Math.abs(my - ry) > .3 ? requestAnimationFrame(follow) : 0;
-  };
-  const hoverSel = 'a, button, .chip, .mag';
-  document.addEventListener('pointerover', e => { if (e.target.closest(hoverSel)) ringEl.classList.add('big'); });
-  document.addEventListener('pointerout', e => { if (e.target.closest(hoverSel) && !(e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest(hoverSel))) ringEl.classList.remove('big'); });
 
   // spotlight that follows the mouse on cards
   $$('.glass, .pin').forEach(c => {
@@ -519,57 +487,6 @@ if (zoomEls.length && !reduce) {
   addEventListener('scroll', queue, { passive: true });
   addEventListener('resize', queue);
   afterPaint(zoom);
-}
-
-/* ---------- accent colour picker (saved in localStorage) ---------- */
-{
-  const THEMES = [
-    { id: 'coral', name: 'Coral', c: '#ff6b4a' },
-    { id: 'sky', name: 'Sky blue', c: '#6cbcff' },
-    { id: 'green', name: 'Green', c: '#3ddc97' },
-    { id: 'purple', name: 'Purple', c: '#b18cff' }
-  ];
-  let current = 'coral';
-  try { current = localStorage.getItem('accent') || 'coral'; } catch (e) {}
-  if (!THEMES.some(t => t.id === current)) current = 'coral';
-
-  const wrap = document.createElement('div');
-  wrap.className = 'theme';
-  wrap.innerHTML =
-    '<button class="theme-btn" type="button" aria-expanded="false" aria-controls="theme-pop" aria-label="Change accent colour">' +
-    '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 100 18c1.1 0 1.8-.9 1.8-1.9 0-.5-.2-.9-.5-1.3-.3-.3-.5-.8-.5-1.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 004-4c0-4.3-4-7.7-9-7.7z"/><circle cx="7.5" cy="11" r="1.2" fill="currentColor"/><circle cx="10.5" cy="7.2" r="1.2" fill="currentColor"/><circle cx="15" cy="7.5" r="1.2" fill="currentColor"/></svg></button>' +
-    '<div class="theme-pop" id="theme-pop" role="radiogroup" aria-label="Accent colour" hidden><span aria-hidden="true">Accent</span>' +
-    THEMES.map(t => `<button class="sw" type="button" role="radio" data-id="${t.id}" aria-label="${t.name}" title="${t.name}" style="--c:${t.c}"></button>`).join('') +
-    '</div>';
-  document.body.appendChild(wrap);
-  const btn = $('.theme-btn', wrap), pop = $('.theme-pop', wrap), sws = $$('.sw', wrap);
-
-  const apply = (id, save) => {
-    current = id;
-    if (id === 'coral') delete doc.dataset.accent; else doc.dataset.accent = id;
-    sws.forEach(s => {
-      const on = s.dataset.id === id;
-      s.setAttribute('aria-checked', on); s.tabIndex = on ? 0 : -1;
-    });
-    if (save) { try { localStorage.setItem('accent', id); } catch (e) {} }
-    window.dispatchEvent(new Event('accentchange'));
-  };
-  const open = () => { pop.hidden = false; btn.setAttribute('aria-expanded', 'true'); (sws.find(s => s.tabIndex === 0) || sws[0]).focus(); };
-  const close = (focusBtn) => { pop.hidden = true; btn.setAttribute('aria-expanded', 'false'); if (focusBtn) btn.focus(); };
-
-  apply(current, false);
-  btn.addEventListener('click', () => (pop.hidden ? open() : close()));
-  sws.forEach((s, i) => {
-    s.addEventListener('click', () => apply(s.dataset.id, true));
-    s.addEventListener('keydown', e => {
-      let j = null;
-      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') j = (i + 1) % sws.length;
-      if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') j = (i - 1 + sws.length) % sws.length;
-      if (j !== null) { e.preventDefault(); sws[j].focus(); apply(sws[j].dataset.id, true); }
-    });
-  });
-  wrap.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) close(true); });
-  document.addEventListener('click', e => { if (!pop.hidden && !wrap.contains(e.target)) close(false); });
 }
 
 
